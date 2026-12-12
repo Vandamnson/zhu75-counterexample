@@ -1,0 +1,4 @@
+43 Y profiles, 43 X profiles, 44 terms, 67 lower words
+Full pairing = 1128701952000, short pairing = 248832000
+Y: lower rank 42, rank with B 43, A = (25/8) B modulo lower degree
+X: lower rank 42, rank with B 43, A = (35/12) B modulo lower degree

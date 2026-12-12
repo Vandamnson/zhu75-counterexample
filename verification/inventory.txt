@@ -1,0 +1,9 @@
+Project modules 15
+Project constants 230
+Project theorem declarations 160
+Project axioms 0
+Project replay roots 229
+Reachable constants 12213
+Used axiom Quot.sound
+Used axiom Classical.choice
+Used axiom propext

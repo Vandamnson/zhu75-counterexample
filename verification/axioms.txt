@@ -1,0 +1,15 @@
+Zhu75.counterexample : ¬grI (locus 7 5) ≤ grI (locus 5 7)
+Zhu75.unordered_counterexample : relation ∈ grI (uniform 5) ∧ relation ∉ grI (uniform 7)
+'Zhu75.unordered_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zhu75.explicit_counterexample : relation ∈ grI (locus 7 5) ∧ relation ∉ grI (locus 5 7)
+'Zhu75.explicit_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zhu75.separator_mem : separator ∈ grI (locus 7 5)
+Zhu75.separator_not_mem : separator ∉ grI (locus 5 7)
+Zhu75.degree_nine : MvPolynomial.totalDegree (witness coeffs) = 9
+Zhu75.relation_degree : MvPolynomial.totalDegree relation = 9
+'Zhu75.relation_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Zhu75.pairing_value : (List.map (fun e => e.1 * score coeffs e.2) dual).sum = 1128701952000
+'Zhu75.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zhu75.separator_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zhu75.separator_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zhu75.pairing_value' depends on axioms: [propext]
