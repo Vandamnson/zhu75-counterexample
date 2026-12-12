@@ -1,0 +1,414 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[letterpaper,hmargin=1.08in,top=1.04in,bottom=1.00in,headheight=22.5pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage{newpxtext,newpxmath}
+
+
+\usepackage{microtype,graphicx,booktabs,xcolor,tikz,titlesec,fancyhdr}
+\usepackage{caption}
+\definecolor{navy}{HTML}{202E40}
+\definecolor{pine}{HTML}{08685F}
+\definecolor{rust}{HTML}{A34D20}
+\definecolor{line}{HTML}{A4BCBA}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=pine,citecolor=pine,urlcolor=pine,
+ pdftitle={Power substitution and the first row in Foulkes' conjecture},pdfauthor={}]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\color{pine}\bfseries\thepage}
+\fancyhead[RE]{\small\color{navy}\itshape Power substitution and the first row in Foulkes' conjecture}
+\fancyhead[LO]{\small\color{navy}\itshape\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\large\bfseries\color{navy}}{\textcolor{pine}{\thesection.}}{.55em}{}
+\titlespacing*{\section}{0pt}{1.0em plus .3em minus .15em}{.45em}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=pine},labelsep=period,skip=5pt}
+\newtheoremstyle{statement}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{pine}}{.}{.52em}{}
+\theoremstyle{statement}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\crefname{proposition}{Proposition}{Propositions}
+\newtheorem{corollary}[lemma]{Corollary}
+\crefname{main}{Theorem}{Theorems}
+\newcommand{\subhead}[1]{\par\addvspace{.5em}\noindent{\bfseries\color{navy}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\val}{\operatorname{ev}}
+\newcommand{\KM}{\mathcal K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\paperdate}{12 December 2026}
+\setlength{\parindent}{1.26em}
+\setlength{\parskip}{1pt plus .6pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks[1]
+\linespread{1.055}
+\raggedbottom
+\providecommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\footnotesize\sffamily\color{pine} RESEARCH NOTE\hfill 12 December 2026}
+\par\vspace{3pt}\hrule height .55pt\vspace{13pt}
+\noindent{\color{navy}\fontsize{24}{29}\selectfont\bfseries
+Power substitution and the first row\\in Foulkes' conjecture\par}
+\vspace{12pt}
+\noindent
+If a configuration consists of $a$ points, repeating each point $q$
+times and adjoining $r$ others gives a configuration of $qa+r$ points.
+How much information survives when we forget which points were
+repeated? Over $\C$, Foulkes' conjecture asks for a $\mathrm{GL}(V)$-equivariant
+injection from $S^a S^b V$ to $S^b S^a V$ for $a\le b$. We use repetition
+and polarization to construct a map that is injective on all copies of
+each type satisfying a first-row bound.
+\par\medskip
+\noindent\textbf{\color{pine}Theorem 1.} Fix an integer \(q\ge2\). Write \(p=qa,\ b=p+r,\ 0\le r<a\). For all sufficiently large \(a\), uniformly in the remainder and in \(\dim V\), the map \[
+ T_{q,r}\colon S^a S^b V\longrightarrow S^b S^a V,\qquad S^n=\operatorname{Sym}^n,
+\] defined below is injective on the entire isotypic component of each partition \(\lambda\vdash ab\) with first part \[
+ w=\lambda_1\le
+ \begin{cases}
+ 3.4a & q=2,\\
+ 5.9a & q=3,\\
+ 2qa-C_q\log a & q\ge4,
+ \end{cases}
+\] for some \(C_q>0\). The last bound applies also at \(q=2,3\) if \(r<q\). The threshold for \(a\) may depend on \(q\).
+
+A nonzero source type has at most \(a\) rows and \(w\ge b\). For instance at \(b=3a-1\) the theorem covers all first parts from \(3a-1\) through \(\lfloor3.4a\rfloor\), without a lower bound on the last row.
+The $3.4a$ bound at $q=2$ holds for every $a\ge 2^{21}$ by the explicit
+calculation in \cref{effective}. For growing $q$, \cref{growing} gives a uniform bound.
+
+\subhead{Geometric context}
+When $r=0$ our map substitutes $g^q$ into a form of degree $a$.
+In dimension two the restriction theorem of Raicu, Sam, Weyman
+and Yang~\cite[Theorem~1.4]{RSWY} gives an isomorphism here.
+Repetition of multisymmetric alphabets also appears in
+Gangl, Guti\'errez and Szwej~\cite[\S7.2]{GGS}. In the factorization
+below, the second arrow $J$ is dual to pullback under repetition.
+\par
+\subhead{Proof strategy}
+A transfer operator places the source in a space with two classes of
+slots. The remaining problem is to symmetrize without losing rank.
+Extracting one coefficient gives the identity plus a sum of terms
+indexed by graphs. We bound the terms from large connected components
+by singular values. For small ones we measure how often one direction
+can occur across the slots of a tensor.
+\newpage
+\section{The intermediate space and transfer}\label{the-intermediate-space-and-transfer}
+
+Use normalized symmetric tensors. On each source row keep \(q\) blocks of \(a\) letters. Group the last \(r\) letters into \(r\) transversals, one letter per row in each. Symmetrize within and among the \(b\) blocks. Equivalently factor the map as \[
+ S^a S^b V\xrightarrow D S^a S^p V\otimes S^r S^a V\xrightarrow J S^b S^a V.
+\] Here \(D\) creates only the transversals, called common slots. The \(a\) remaining rows are the old slots. On polynomials in vectors of \(V^*\), with tildes denoting normalized polarization, \[
+ H(Y;U)=DF=\widetilde F(y_1^p u_1\cdots u_r,\ldots,y_a^p u_1\cdots u_r),\qquad
+ JH(g)=\widetilde H(g^q,\ldots,g^q;g,\ldots,g)
+\] for \(g\in S^a V^*\). Geometrically \(J^*\) is pullback along \((Y,U)\mapsto qY+U\) on symmetric products of projective space. Indeed sections of multidegree \(d\) per point downstairs are the permutation-invariant sections of that multidegree on ordered points, and repeating a point \(q\) times multiplies its degree by \(q\).
+
+Choose a Hermitian structure. The raw Fischer squared norm of a monomial is the product of the factorials of its exponents, and distinct monomials are orthogonal. At multidegree \((n_i)\) this norm squared is the tensor norm squared times \(\prod n_i!\). Unitary slot changes preserve the raw norm. On type \(\lambda\) every slot degree, in every rotated basis, is at most \(w\) by horizontal Pieri. Similarly the total count of any fixed coordinate across all slots is at most \(w\), since every weight of \(\mathbf S_\lambda V\) has this bound.
+
+Transfer one letter from a donor \(y\) of degree \(n\) to a receiver \(u\) of current degree \(i\) by \(E/n\) for \(E=u\cdot\partial_y\). The raw adjoint satisfies \([E^*,E]=n-i\). Thus the squared tensor norm factor is at least \((n-i)/(n(i+1))\). Filling a fresh slot from all \(a\) donors of the same degree \(n\) has squared lower factor \(\binom na/n^a\), or \((n)_{\underline a}\) for \textbf{unnormalized} transfers in raw norm. All donors used in \(D\) have degree at least \(p+1\) when used, proving injectivity.
+
+\section{The coefficient expansion}\label{the-coefficient-expansion}
+
+Fix a source vector \(F\) of type \(\lambda\) and put \(H=DF\). Sections 4 and 5 use this image condition. Test \(JH\) on \(g=\sum_{i=1}^{a+r} t_i y_i^a\) by extracting exponents \((q^a,1^r)\) and dividing by \(a!r!\). The resulting \(BH\) is a sum over matrices \(d_{ij}\) of nonnegative integers with both margins \(n=(q^a,1^r)\). A term routes \(ad_{ij}\) letters from slot \(i\) to slot \(j\) by normalized polarization and symmetrization. Indeed each old input receives \(q\) choices of labels in \(g^q\), with one label in each common slot. Its scalar is \[
+ (a!r!)^{-1}\prod_i\binom{n_i}{(d_{ij})_j}.
+\] Regard the matrix as a bipartite graph with weights \(d_{ij}\). Isolated single edges of weight \(q\) or \(1\) are permutations of spectator slots. If only these occur, their total is \(H\).
+
+Remove the spectators. Let \(m\) be the number of remaining old rows, which equals the number of remaining old columns. Each remaining common row meets an old column, so the active mass \(N=\sum n_i\) on either side lies in \([qm,2qm]\). For fixed \(m>0\) the sum of the scalar weights is at most \(a^{O_q(m)}\). Indeed one chooses the \(m\) rows and columns, matches the other old slots in \((a-m)!\) ways, specifies at most \(qm\) ordered label choices from at most \(2a\) labels and assigns the common rows in at most \(r!\) ways. The ordering accounts for the multinomials.
+
+For each \(m>0\) we will bound the sum of absolute inner products of the mixed terms with \(H\), including their scalars, by \(3a^{-2m}\|H\|^2\). A geometric sum then gives \(|\langle H,BH-H\rangle|<\|H\|^2\) for \(H\ne0\), proving injectivity in a single target.
+
+Mass means the sum of margins on one side. An active component has one of three forms.
+
+\begin{itemize}
+\tightlist
+\item
+  A star of mass \(q\) consists of one old slot and \(q\) common slots on the other side.
+\item
+  At mass \(q+s\), \(1\le s<q\), there is exactly one old slot on each side and \(s\) common slots on each. Each common slot meets the opposite old slot and the old-to-old edge has weight \(q-s\). We call this a small component.
+\item
+  Every other component has mass at least \(2q\). Call these large.
+\end{itemize}
+
+Indeed an active component without an old vertex on one side is a star, since common vertices have degree one.
+
+All unweighted maps are contractions since they permute tensor letters and apply orthogonal projections. Components act in separate tensor factors. At least one kind has total mass at least \(qm/3\). We only need decay from that kind.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{components.pdf}
+\captionof{figure}{The three kinds at $q=3$. Filled vertices are old slots,
+open vertices are common slots, and each line represents $a$ letters.
+Inputs are above the outputs.}
+\end{center}
+\section{Large components}\label{large-components}
+
+Take their union with mass \(N'\) and threshold \(M=2q\). Write \(n_i,n'_j\) for the margins. Use independent phases and substitute a matrix of slot variables \[
+ A_{ij}=e^{\mathrm i\theta_{ij}}\frac{d_{ij}}{\sqrt{n_i n'_j}}.
+\] Extract the coefficient of all edge phases to powers \(ad_{ij}\). By the multinomial formula this gives the desired normalized map times \[
+ \prod_i\left(\binom{an_i}{(ad_{ij})_j}\prod_j(d_{ij}/n_i)^{ad_{ij}}\right)
+ \left(\frac{\prod_i n_i^{an_i}}{\prod_j (n'_j)^{an'_j}}\right)^{1/2}.
+\] Each parenthesis in the product is a multinomial probability at its mean, bounded below by \(a^{-O_q(1)}\) by Stirling. Raw to tensor norm conversion contributes \((\prod_i(an_i)!/\prod_j(an'_j)!)^{1/2}\), so Stirling cancels the final square root up to \(a^{O_q(m)}\). Rectangular submatrices are allowed. Other slots pass by identity here. Outside the large components apply the remaining contractions afterwards.
+
+\par Every singular value of \(A\) is at most one by weighted Cauchy--Schwarz. At most \(N'/M\) of them exceed a constant \(\rho_q<1\), uniformly in all phases and sizes. To see this, join two row vertices when they share a column. The resulting graph has degree at most \(q^2\). Within each connected component, partition a spanning tree into connected groups of mass at least \(M\) and bounded size depending only on \(q\). Cut off a deepest rooted subtree of mass at least \(M\), repeat, and attach a final smaller remainder to an adjacent group. Each child subtree at a cut has mass below \(M\). In each group designate one row, and require the input vector to \(A^*\) to vanish there. Write its coordinates as \(\sqrt{n_i}f_i\). Then \[
+ \|x\|^2-\|A^*x\|^2
+ =\sum_j\sum_{i<k}\frac{d_{ij}d_{kj}}{n'_j}
+ \big|e^{-\mathrm i\theta_{ij}} f_i-e^{-\mathrm i\theta_{kj}} f_k\big|^2 .
+\] Each tree edge controls the squared difference of the moduli with coefficient at least \(1/q\). Following paths to the designated zeros bounds \(\|x\|^2\) by a constant depending only on \(q\) times this loss. The singular value assertion follows by the codimension bound.
+
+In raw norm a singular basis monomial has multiplier \(\prod\sigma_i^{\beta_i}\) with \(\sum\beta_i=aN'\) and every \(\beta_i\le w\), by Pieri. Thus after coefficient extraction the tensor operator on the given type is bounded by \[
+ a^{O_q(m)}\rho_q^{N'(a-w/M)}.
+\] For \(w\le 2qa-C_q\log a\), taking \(C_q\) sufficiently large gives a total at most \(a^{-2m}\) after counting all terms with \(m\) old rows and \(N'\ge qm/3\). The two stricter bounds at \(q=2,3\) imply this width condition for large \(a\).
+
+\section{Spherical evaluation and stars}\label{spherical-evaluation-and-stars}
+
+By naturality and stability of multiplicity spaces it suffices to work in dimension \(a\). More explicitly, the source has at most \(a\) rows and every highest vector of the given weight uses just the first \(a\) coordinates. Smaller dimensions embed in this one. For a homogeneous slot \(x\) of degree \(n\), the raw norm satisfies \[
+ \|P\|_{\rm raw}^2=(a)^{\overline n}
+ \int_{\|\xi\|=1}\|P(\xi)\|_{\rm raw}^2\,d\xi .
+\] The rising factorial is the \(2n\)-th radial moment of a standard complex Gaussian in dimension \(a\). The formula follows by radial integration since complex Gaussian integration gives the raw Fischer norm.
+
+In a star the \(q\) common slots on one side must be completely symmetric in their \(qa\) letters because the opposite slot is symmetric. The projection norm equals the norm after specializing all \(q\) variables to one, since the reverse polarization is isometric. Generate these slots last. To compare the merged and ordinary constructions, suppose \(j\) common slots have already been merged, with \(1\le j<q\). In raw norm add another whole slot by unnormalized transfers into the merged slot \(x\) of degree \(ja\). Evaluate at \(x=\xi\) and rotate \(\xi\) to the first axis. On each surviving monomial the \(a\) derivatives, one in each donor, have squared norm multiplier \(\prod m_i\), where \(m_i\) counts first coordinates in that donor. Nonzero images are orthogonal for distinct monomials. We have \(\sum m_i\le w-ja\), since \(x\) has already used \(ja\) such letters. With \(L=w/a\), the integral bounds the raw squared ratio by \[
+ (a+ja)^{\overline a}(L-j)^a .
+\] Conversion to tensor norm relative to an unmerged transfer introduces \(1/\binom{(j+1)a}a\). The ordinary construction has unnormalized raw squared lower factor at least \((qa)_{\underline a}\) at the corresponding step. The factors for normalizing the donors agree. The first slot is identical on both paths. Thus the relative squared tensor bound for a star, by Stirling, is \[
+ a^{O_q(1)} B_q(L)^a,\qquad
+ B_q(L)=\frac{(q+1)^{q+1}}{4q^q}
+ \left(\frac{(q-1)^{q-1}}{q^q}\right)^{q-1}
+ \prod_{j=1}^{q-1}(L-j).
+\] If \(w<qa\) there is no source. For \(q=2\), replace \(L-1\) here by \(2(3/2)^{L-3}\) since integer \(m\ge0\) satisfies \(m\le2(3/2)^{m-2}\). At \(L=3.4\) the improved base is \((27/32)(3/2)^{0.4}<1\). For \(q=3\), \(B_3(5.9)=(1024/19683)(4.9)(3.9)<1\). For \(q\ge4\), AM--GM gives \[
+ B_q(2q)\le e(q+1)(81/128)^{q-1}/4<1,
+\] using \((1-1/q)^{q-1}\le27/64\). The last bound decreases from \(q=4\).
+
+At least half the stars point the same way. For the \(k\) stars of that orientation use the corresponding projections on that side of the inner product. The estimates multiply for disjoint batches. Apply the one-batch projection bound to the last batch, with the earlier projections already imposed on its input. Earlier projections commute with subsequent transfers and preserve the global type. The result is at most \(\exp(-c_q ak)\|H\|^2\) for large \(a\). This suffices for a dominant star class, and stars are absent if \(r<q\).
+
+\section{Small components}\label{small-components}
+
+A small component first merges its \(s\) common inputs to degree \(sa\), then interchanges \(sa\) letters between the old slot and this merged slot, then polarizes the merged output. All normalizations agree by symmetrization. On the Pieri summand \((p+sa-j,j)\) of \(S^p V\otimes S^{sa} V\) the middle operator has eigenvalue \[
+ (-1)^j\binom{p-j}{sa-j}/\binom{p}{sa},
+\] of absolute value \((sa)_{\underline j}/(p)_{\underline j}\le(s/q)^j\le (1-1/q)^j\). Indeed substitute \(x+zy,x\) into the two slots of \((x_1y_2-x_2y_1)^j x_1^{p-j}y_1^{sa-j}\), so the determinant supplies \((-z)^j\), then extract degree \(sa\) in \(z\) and divide by \(\binom{p}{sa}\).
+
+Put \(t=\lfloor\sqrt a\rfloor\). Expand each component at the middle operator into the low part \(j\le t\) and its complement. Each low part factors through the low projection on the old slot and \textbf{just one} of the original common slots. Indeed the merge commutes with the total symmetric-group type in the component (as an internal symmetrization). On restriction from \(p+sa\) letters to the chosen \(p+a\), a diagram with second row at most \(t\) still has second row at most \(t\) by branching. Thus we can insert this projection on the input.
+
+For \(1\le h\le t\) disjoint designated old--common pairs we prove that projecting \(H\) to second row at most \(t\) in every such pair gives norm at most \(e^{-c_q ah}\|H\|\). This suffices. For \(k\) small components, in any of the \(2^k\) terms either at least half are high, giving \((1-1/q)^{tk/2}\), or we designate the smaller of \(t\) and the number of low pairs, at least \(tk/(2a)\). Either gives decay exponential in \(\sqrt a\,k\).
+
+\newpage\subhead{Reserving the old slots} Generate the \(h\) designated common slots last, starting at uniform donor degree \(n=p+h\). Denote that initial polynomial by \(P\). Put \(v=a-t\). Set aside \(t\) donors including all designated old slots. First generate the \(h\) common slots up to degree \(v\) from the other \(v\) donors. Write \(Z\) for the result. Complete them from the reserved donors in a final contraction \(L_0\), so \(H=L_0Z\). These orders agree by normalized polarization.
+
+For a set $I$ of letter positions let $P_I(j)$ denote the orthogonal
+projection onto the sum of the $\mathfrak S_I$-types of second row at
+most $j$. For $D\subset I$, branching gives
+\[
+ P_I(j)\ \le\ P_D(j)\ \le\ P_I(j+|I\setminus D|).
+\]
+Indeed each restriction removes only $|I\setminus D|$ boxes.
+
+Before \(L_0\), pairs have degrees \((n,v)\). If their second rows are \(i\), then the output second rows are at least \(i-h\). Indeed retain the \(p\) old letters that stay and the \(v\) common letters. On removing the \(h\) departing letters the second row drops by at most \(h\) by branching. On adding the \(t\) incoming letters it cannot decrease. Thus $P_{I_{\rm out}}(t)\le P_D(t)\le P_{I_{\rm in}}(t+h)$, using the retained set $D$.
+Take the intersections of these ranges for all pairs.
+Within each family the sets are disjoint, and the final slot
+symmetrizers commute with the final projections. Thus projecting the output to low pairs only uses the projection \(Z_0\) of \(Z\) onto \(i\le t+h\) in each pair. Its norm bounds that of the desired output projection.
+
+Put \(s=2t,\ u=v-s\). For each pair symmetrize \(u\) of the common letters with all \(n\) old letters, leaving \(s\) common letters aside. Denote the simultaneous map by \(Q\). Its singular factor on pair type \(i\le s\) is at least \[
+ \frac{\binom si}{\binom vi}\cdot\frac{1}{2^i\sqrt{\binom si}}.
+\] Indeed the highest vector \((x_1y_2-x_2y_1)^i x_1^{n-i}y_1^{v-i}\) maps to the corresponding vector of bidegree \((n+u,s)\) times the indicated binomial ratio. Extract degree \(s\) after substituting \(x+zy\) for \(y\). The input norm is at most \(2^i\) by the triangle inequality. The output vector before the ratio has a monomial of norm \(1/\sqrt{\binom si}\). Equivariance, multiplicity one and orthogonality give \[
+ \|Z_0\|\le \exp(O(h\sqrt a\log a))\,\|QZ\|.
+\] Here \(i\le t+h\le s\) and \(\binom vi\le(ev/i)^i\).
+
+Compute \(QZ\) from \(P\) as follows. Splitting a \textbf{symmetrized} common slot into groups of \(u,s\) averages over all choices of which donors land where. Bound by the triangle inequality, allowing different choices at different receivers. For each receiver merge the \(u\) chosen contributions directly into its old slot. Process one receiver at a time, making the other \(s\) moves to their own symmetric slot immediately afterwards. Then every nonreserved donor has the same degree \(N\in[p+1,p+h]\) just before the next receiver. The moves into the \(s\)-slot have norm at most one. The receivers remain at degree \(n\) until their turn.
+
+Now use spherical evaluation on the old receiver. At \(x=\xi\), each of the \(u\) chosen donors contributes a directional derivative divided by \(N\). Their counts along \(\xi\) sum to at most \(w-n\). As before, AM--GM and radial integration bound the squared raw ratio by \[
+ \frac{(a+n)^{\overline u}}{N^{2u}}\left(\frac{w-n}{u}\right)^u.
+\] \par Conversion to tensor norm multiplies this by \(N^u n!/(n+u)!\). Generating \(H\) from \(P\) one complete common slot at a time has squared lower factor \(\binom Na/N^a\) at the corresponding step. Consequently \[
+ \frac{\|QZ\|^2}{\|H\|^2}
+ \le\prod_{N=p+1}^{p+h}
+ \frac{(a+n)^{\overline u}\, n!\,N^{a-u}}{(n+u)!\binom Na}
+ \left(\frac{w-n}{u}\right)^u .
+\] Since \(w\le2qa\), \(a-u=3t\), Stirling bounds each factor by \[
+ \exp(O_q(\sqrt a\log a))\,
+ \left(\frac{q(q+2)^{q+2}(q-1)^{q-1}}{(q+1)^{2q+2}}\right)^a.
+\] The base is strictly below one by direct evaluation for \(q=2,3\). For \(q\ge4\) it is bounded by \(\frac q{q+1}\exp((4-q)/(q+1))\), using \(1+x\le e^x\) on the two ratios with denominator \(q+1\). This absorbs the loss in recovering \(Z_0\), proving the low projection estimate.
+
+When small components dominate, \(k\ge m/6\). Their decay absorbs \(2^k\) and all scalar and enumeration costs. Combining the three cases proves the theorem. \(\square\)
+
+\section{An effective bound for double powers}\label{effective}
+\noindent\textbf{\color{pine}Theorem 2.} For every \(a\ge2^{21}\), \(0\le r<a\), \(b=2a+r\), and \(w=\lambda_1\le17a/5\), the map \(T_{2,r}\) is injective on type \(\lambda\).
+
+Write \(\ell=\log a\) with natural logs. For \(m\) active old rows the total scalar weight is at most \(a^m(2a)^{2m}\le a^{4m}\) by \S{}2. We bound each unweighted inner product relative to \(\|H\|^2\) by \(a^{-6m}\). Then \(\sum_{m\ge1}a^{-2m}<1\). At least one of the following classes has mass at least \(2m/3\).
+
+\subhead{Large components}
+
+Every active edge has weight one. A connected component is a path or cycle. The row graph is a path or cycle, allowing a doubled edge. Partition it in order, taking consecutive groups until their row mass reaches four, and append any final remainder to the last group. A group has mass at most eight and at most five rows, since only path endpoints can have weight one. Use a zero at the middle row of each group. The loss in \S{}3 is at least half the sum of squared differences of moduli over consecutive rows in these groups. On each side of the zero, with successive differences \(d_1,d_2\), the weighted sum of squared moduli is at most \(2d_1^2+2(d_1+d_2)^2\le6(d_1^2+d_2^2)\). Thus \(\rho^2\le11/12\).
+
+If there are \(l\) old rows and \(l'\) old columns in the large components, put \(\chi=\binom{2a}a/4^a\). The probability product in \S{}3 is \(\chi^l\), and raw conversion divided by the margin square root is \(\chi^{(l-l')/2}\). Hence the combined cost is \(\chi^{-(l+l')/2}\le(2\sqrt a)^m\) by the elementary central binomial estimate. Since \(a-w/4\ge3a/20\) and \(N'\ge2m/3\), the bound is at most \[
+ (2\sqrt a)^m e^{-am/240}\le a^{-6m}.
+\]
+
+\subhead{Stars}
+
+There are at least \(m/6\) stars of one orientation. The exact squared factor per simultaneous projection in \S{}4 is at most \[
+ R=\frac{(2a)^{\overline a}\,[2(3/2)^{2/5}]^a}
+ {\binom{2a}a(2a)_{\underline a}}
+ \le 4a\left((27/32)(3/2)^{2/5}\right)^a .
+\] Indeed the rising-to-falling ratio equals \(\binom{3a-1}a/\binom{2a}a\), and \(\binom{3a}a\le(27/4)^a\) by the binomial theorem. The base has log below \(-0.007\). Thus \(R\le a^{-72}\), enough after taking square roots.
+
+\subhead{Small components}
+
+There are \(k\ge 2m/9\) pairs. In \S{}5 use \(t=\lceil256\log_2 a\rceil\) in place of \(\lfloor\sqrt a\rfloor\), still with \(u=a-3t,\ v=a-t,\ s=2t,\ h\le t\). The proof up to the last Stirling bound is unchanged. In the displayed product for \(\|QZ\|^2/\|H\|^2\), bound \[
+ (a+n)^{\overline u}\frac{n!}{(n+u)!}\le (3/2)^u,\quad
+ \frac{w-n}u\le\frac{1.4a}u,\quad
+ \binom Na\ge 4^a/(2\sqrt a),\quad N\le3a .
+\] Each factor is bounded by \[
+ 2\sqrt a\,(21/40)^a e^{3t}(3a)^{3t}
+\] since \(u\log(a/u)\le a-u\). The squared loss in recovering \(Z_0\) per pair is at most \((2a)^{4t}\) by the explicit singular factor in \S{}5. Combining these costs gives log at most \[
+ a\log(21/40)+\log(2\sqrt a)+3t+7t\log(3a)<-0.32a.
+\] The numerical inequalities used here follow from \(t\le371\ell\) and evaluation at \(a=2^{21}\). The terms \(\log(ca)/a\) and \(\ell\log(ca)/a\) decrease thereafter for \(c\ge1\).
+
+If at least half the pairs are high the eigenvalues give \(2^{-tk/2}\). Otherwise at least \(tk/(2a)\) low pairs can be designated, giving \(e^{-0.08tk}\). After summing over all \(2^k\) choices the larger bound is at most \(a^{-28k}\le a^{-6m}\), as required. \(\square\)
+
+The threshold is chosen for ease of proof. No computation of a representation of degree \(ab\) is required.
+
+\section{A growing quotient}\label{growing}
+\noindent\textbf{\color{pine}Theorem 3.} There is an absolute constant \(C\) with the following property. For all sufficiently large \(a\) and all integers \(q\ge4\), \(T_{q,r}\) is injective simultaneously for \[
+ 0\le r<a,\qquad w\le 2qa-C q^2\log a.
+\] This implies that along every sequence with \(4\le q=o(a/\log a)\), eventually \((2-\epsilon)qa\) is admissible for each fixed \(\epsilon>0\).
+
+\subhead{A uniform singular value bound}
+
+For the large components with total mass \(N'\), at most \(N'/(2q)\) singular values of the matrix in \S{}3 exceed \(\sqrt{1-1/(25q)}\). Here is a proof for arbitrary phases. Call a row or column old if its margin is \(q\), and common if its margin is one. Set \[
+ g_j=(n'_j)^{-1}\sum_i d_{ij}e^{-\mathrm i\theta_{ij}} f_i,\qquad
+ E=\sum_{ij} d_{ij}|e^{-\mathrm i\theta_{ij}} f_i-g_j|^2
+   =\|x\|^2-\|A^*x\|^2,\qquad x_i=\sqrt{n_i}f_i.
+\] Let \(t_j\) be the number of common rows at column \(j\), and \(r_j=n'_j-t_j>0\). Positivity follows since an all-common column and its leaves would form a star or a spectator. Assign the mass of the common rows fractionally to adjacent old rows by giving old row \(i\) total weight \[
+ z_i=q+\sum_j t_j d_{ij}/r_j .
+\] These weights sum to \(N'\). In the graph on old rows sharing a column, each component is connected within the corresponding bipartite component, since common vertices are leaves.
+
+Require \(f_i=0\) for all \(z_i\ge2q\). In the induced graph on the remaining old rows take a maximum matching. For each matched edge set one endpoint to zero, as follows. If both endpoints touch unmatched vertices, they must touch the same single unmatched vertex. Otherwise a path of length three augments the matching. Hence one can select an endpoint adjacent to every unmatched vertex meeting the edge. Select either if there is no such vertex. Including the heavy rows, there are at most \(N'/(2q)\) zero conditions because each matched edge has combined weight at least \(2q\).
+
+A nonzero matched row chooses its pinned partner. Each unmatched row chooses a pinned neighbor. Such a neighbor exists because unmatched vertices form an independent set, and a lone old row of a component would have the full mass, at least \(2q\). For each choice use any shared column. The squared modulus of a row is at most twice its squared error at this column plus twice the error of its pinned neighbor. Each pinned edge to a column is used at most twice, once by a matched partner and once by an unmatched row, since rows sharing the column form a clique. Thus \[
+ \sum_{\rm old}|f_i|^2\le4E .
+\] For common rows the triangle inequality and averaging over the old edges at each column give \[
+ \sum_{\rm common}|f_i|^2\le2E+2\sum_j t_j|g_j|^2
+ \le(2+4q)E+4\sum_{\rm old}(z_i-q)|f_i|^2 .
+\] Since nonzero old rows have \(z_i<2q\), the common mass is at most \((2+4q+16q)E\). The old mass \(q\sum_{\rm old}|f_i|^2\) adds at most \(4qE\). Thus \(\|x\|^2\le(2+24q)E\le25qE\). The singular bound follows by the variational characterization.
+
+\subhead{Counting by the size of a component}
+
+Take \(C\ge1\). The source condition \(w\ge b\) forces \(Cq\log a\le a\), so \(q\le a\). Treat \(4\le q<8\) by the fixed-\(q\) result, increasing \(C\) to cover this finite list. Suppose \(q\ge8\). In addition to the large components of mass \(N'\), let \(k\) count the small components with \(s\le7\), and let \(l\) count all stars and all small components with \(s\ge8\). Set \(D=N'+k+ql\).
+
+The scalar sum with these indices and \(m\) active old rows is at most \(\exp(O(D\log a))\) with absolute constants. Indeed \(m\le D\), the row and column choices after spectator matching cost at most \(a^m\), and common assignments cost at most \(r!\), already canceled by normalization. There are at most \(3^m\) choices of row classes. For the old rows counted in \(k\), one chooses one repeated old label and at most seven extra labels with their positions in the \(q\) ordered choices. This costs at most \(a^{O(1)}\) per row. For all remaining old rows, the number of ordered positions together is at most \(N'+ql\). There are only polynomially many index lists \((m,N',k,l)\).
+
+By the new singular bound the large components give log cost at most \[
+ O(N'\log a)-\frac{N'}{50q}\left(a-\frac w{2q}\right)
+ \le O(N'\log a)-\frac C{100}N'\log a .
+\] Each of the \(O(N')\) factorials in \S{}3 has argument at most \(qa\), giving the stated Stirling cost after cancellation.
+
+\par Every component counted in \(l\) forces total symmetry of at least eight common slots on some side. Choose the same side for at least \(l/2\) of them. The estimate of \S{}4 for just eight slots, still using the donor lower factor \((qa)_{\underline a}\), bounds the logarithm of the squared norm factor per group by \(O(\log a)+a\log B\), where \[
+ B=\frac{9^9}{4\cdot8^8}
+ \left(\frac{(q-1)^{q-1}}{q^q}\right)^7
+ \prod_{j=1}^7(2q-j)
+ \le \frac{9^9}{4\cdot8^8}(2/e)^7<0.68.
+\] Here AM--GM gives mean \(2q-4\), and \((2-4/q)(1-1/q)^{q-1}\le2/e\). Thus these components give log cost at most \(-c al\le-c C ql\log a\) for an absolute \(c>0\).
+
+For the \(k\) remaining small components keep \(t=\lfloor\sqrt a\rfloor\). For \(j>t\) the absolute eigenvalue is at most \((7/8)^t\), since \(s/q\le7/8\). For each designated low pair, the squared factor in \S{}5, including recovery, is at most \[
+ \exp(O(t\log a))\left(\frac{q(q+2)^{q+2}(q-1)^{q-1}}{(q+1)^{2q+2}}\right)^a .
+\] Indeed replace \(w-n\) by \(qa\) in the upper bound, then \(u,n,N\) by \(a,qa,qa\) in the remaining factors. Each factorial argument changes by \(O(t)\), and every logarithmic cost per changed unit is \(O(\log a)\), also in \(u\log(qa/u)\). Stirling gives the displayed expression with absolute constants. The base is bounded by \(q\exp((4-q)/(q+1))/(q+1)\), decreasing from \(4/5\) for \(q\ge4\). As in \S{}5 the two alternatives give log cost at most \(-c'\sqrt a\,k\) after summing all choices, with absolute \(c'>0\).
+
+For each unweighted term take the geometric mean of the three bounds, each separately valid for its inner product relative to \(\|H\|^2\). Choose \(C\) sufficiently large and then \(a\) sufficiently large. This absorbs the scalar cost and leaves an arbitrarily large fixed multiple of \(D\log a\) as saving. Since \(D\ge1\) and the number of index lists is polynomial, the total is less than one. \(\square\)
+
+\subhead{Why restrict the first row?}
+Already at $(a,b)=(3,7)$ the map $T_{2,1}$ has a kernel on binary forms.
+In a basis $x,y$, take total $y$-degree seven. Index the source by
+nondecreasing triples $(i_1,i_2,i_3)$ of exponents of $y$ summing to
+seven, in lexicographic order, and the target by nondecreasing
+seven-tuples in $\{0,1,2,3\}$ with the same sum. Use normalized
+symmetric monomials. Multiplying each column by $\prod_j\binom7{i_j}$
+gives the integer matrix
+\[
+\begin{pmatrix}
+1&7&0&16&6&12&28&0\\
+0&6&36&30&15&12&60&72\\
+0&36&162&234&360&558&792&648\\
+0&0&108&324&108&540&432&1296\\
+0&0&54&54&216&702&297&702\\
+0&0&81&567&324&2349&4536&6156\\
+0&0&0&0&0&972&2430&5832\\
+0&0&0&0&0&0&0&729
+\end{pmatrix}.
+\]
+Indeed choose $i_j$ of seven positions in each input. Record the counts
+in the first three and next three positions of each input, append the
+sum of the three final indicators, and sort. The matrix counts these
+placements. It kills the column vector
+$(-1715,245,-35,7,-20,10,-4,0)^{\mathsf T}$. The failure concerns
+this particular map. The two binary modules are isomorphic by
+Hermite reciprocity.
+
+\newpage\section{Strictness with several source copies}
+Fix $q\ge2$ and let $a=2h$ and $b=qa+r$ both be even. For sufficiently
+large $a$ the target multiplicity exceeds the source multiplicity on
+\[
+       \lambda=((b+4)^h,(b-4)^h),
+\]
+and the latter is at least two. Theorem 1 applies since $b+4$ is in
+range. Take $\dim V=a$.
+
+For $h$-subsets $S$ of the $a$ input slots let $\Delta(S)$ be the
+determinant in the first $h$ coordinates and set
+$U(S)=\Delta(S)^2\Delta(S^c)^2$. The two polynomials
+\[
+ P=\sum_{|S|=h} U(S)^2,\qquad
+ Q=\sum_{|S|=h} U(S)\sum_{i\in S,\ j\notin S} U(S-\{i\}+\{j\})
+\]
+are symmetric and highest of weight $(8^h)$. At $h=3$, use first
+the three coordinate vectors and then either the same three or
+$(0,1,1),(1,0,1),(1,1,0)$. The twenty subsets give
+$(P,Q)=(8,24),(44,156)$ respectively. Appending two copies of each
+remaining coordinate vector changes these values to
+$2^{h-3}(P,Q+(h-3)P)$, since a surviving subset must split each
+added pair and only partners may be exchanged. Thus $P,Q$ are independent.
+Multiplication by the full determinant to the even power $b-4$ preserves
+independence and gives the desired source weight.
+
+On the target divide $2a$ distinguished slots into four groups of $h$.
+Take squared full determinants on the union of each pair of groups
+and squared first-$h$ determinants on each group. This uses degree
+eight on each distinguished slot. Add $D=(b-16)/2$ more squared full
+determinants. Assign each distinguished slot $(a-8)/2$ times and each
+other slot $a/2$ times, writing all occurrences of a slot consecutively
+and distributing the resulting list cyclically among the $D$ determinants.
+There are $aD$ entries, and no count exceeds $D$ since $a\ge16$.
+
+Average over all slot permutations. This is highest of weight $\lambda$,
+and nonzero on generic real columns since every summand is a product
+of squares. It vanishes on tuples with fewer than $2a$ distinct entries
+because every distinguished pair occurs together in a determinant.
+Repetition gives at most $a+r<2a$ entries. Thus the vector lies
+in the kernel of the adjoint of $J$ in orthonormal coordinates, supplying
+an extra target copy. \hfill$\square$
+
+\subhead{Scope}
+The bounds restrict the first row and the range of $q$.
+The argument leaves the unrestricted ordinary conjecture open. This is a
+byline-free research draft developed with OpenAI Codex, including
+automated proof review. The arguments await external review and have
+not been formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{GGS} M.~Gangl, \'A.~Guti\'errez and M.~Szwej,
+\href{https://arxiv.org/abs/2507.06220v3}{\emph{On the generalised
+Foulkes conjecture for $\mathrm{SL}_2(\C)$ under divisibility conditions}},
+arXiv:2507.06220v3.
+\bibitem{RSWY} C.~Raicu, S.~V.~Sam, J.~Weyman and F.~Yang,
+\href{https://arxiv.org/abs/2602.15175}{\emph{Powers of binary forms and
+derived Hermite reciprocity}}, arXiv:2602.15175.
+\end{thebibliography}
+\end{document}

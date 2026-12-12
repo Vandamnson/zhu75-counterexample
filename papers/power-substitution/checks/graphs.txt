@@ -1,0 +1,13 @@
+Effective path/cycle matrices checked 172
+q = 2 max old rows/columns 4 large matrices checked 20
+q = 3 max old rows/columns 4 large matrices checked 1509
+q = 4 max old rows/columns 3 large matrices checked 786
+q = 5 max old rows/columns 3 large matrices checked 3584
+q = 6 max old rows/columns 3 large matrices checked 12861
+q = 7 max old rows/columns 2 large matrices checked 259
+q = 8 max old rows/columns 2 large matrices checked 422
+q = 9 max old rows/columns 2 large matrices checked 644
+q = 10 max old rows/columns 2 large matrices checked 950
+q = 11 max old rows/columns 2 large matrices checked 1345
+q = 12 max old rows/columns 2 large matrices checked 1859
+Matching matrices checked 24239

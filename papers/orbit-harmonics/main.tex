@@ -1,0 +1,1443 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[letterpaper,hmargin=1.08in,top=1.04in,bottom=1.00in,headheight=22.5pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,mathtools,amsthm}
+\usepackage{newpxtext,newpxmath}
+
+
+\usepackage{microtype,graphicx,booktabs,xcolor,tikz,titlesec,fancyhdr}
+\usepackage{caption}
+\definecolor{navy}{HTML}{202E40}
+\definecolor{pine}{HTML}{08685F}
+\definecolor{rust}{HTML}{A34D20}
+\definecolor{line}{HTML}{A4BCBA}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=pine,citecolor=pine,urlcolor=pine,
+ pdftitle={Rectangular orbit harmonics and Foulkes' conjecture},pdfauthor={}]{hyperref}
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\color{pine}\bfseries\thepage}
+\fancyhead[RE]{\small\color{navy}\itshape Rectangular orbit harmonics and Foulkes' conjecture}
+\fancyhead[LO]{\small\color{navy}\itshape\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\large\bfseries\color{navy}}{\textcolor{pine}{\thesection.}}{.55em}{}
+\titlespacing*{\section}{0pt}{1.0em plus .3em minus .15em}{.45em}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=pine},labelsep=period,skip=5pt}
+\newtheoremstyle{statement}{7pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{pine}}{.}{.52em}{}
+\theoremstyle{statement}
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\crefname{proposition}{Proposition}{Propositions}
+\newtheorem{corollary}[lemma]{Corollary}
+\crefname{main}{Theorem}{Theorems}
+\newcommand{\subhead}[1]{\par\addvspace{.5em}\noindent{\bfseries\color{navy}#1.}\enspace}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\avg}{\operatorname{avg}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\val}{\operatorname{ev}}
+\newcommand{\KM}{\mathcal K}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\paperdate}{12 December 2026}
+\setlength{\parindent}{1.26em}
+\setlength{\parskip}{1pt plus .6pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks[1]
+\linespread{1.055}
+\raggedbottom
+\begin{document}
+\thispagestyle{empty}
+\noindent{\footnotesize\sffamily\color{pine} RESEARCH MANUSCRIPT\hfill\paperdate}
+\par\vspace{3pt}\hrule height .55pt\vspace{13pt}
+\noindent{\color{navy}\fontsize{26}{30}\selectfont\bfseries
+Rectangular orbit harmonics\\and Foulkes' conjecture\par}
+\vspace{11pt}
+\begingroup\small
+\noindent\textbf{\color{pine}Abstract.}
+Zhu proposed a containment of graded ideals for the two rectangles associated with
+Foulkes' conjecture. We construct counterexamples for every $a>b\ge3$ with
+$a\bmod b\ge2$ and for every adjacent pair $(b+1,b)$ with $b\ge4$.
+These families have density one among pairs ordered by their larger entry.
+In the range $3\le b<a<2b$, the inclusion holds precisely at $(4,3)$.
+We identify a three-row Specht module in each obstruction and prove that
+any surjection of the underlying complex algebras would force the proposed
+containment. At the smallest counterexample, $(5,3)$, a graded equivariant
+linear surjection exists. For $b=3$ we show that the graded linear
+quotient fails exactly when $a\equiv2\pmod4$. The entire deficiency
+comes from one copy of one irreducible changing degree.
+\par\endgroup
+\section{Three quotient questions}\label{intro}
+Partition fifteen labels into five triples or into three sets of five.
+In either case join two labels by an edge when they belong to the same block.
+Which polynomial relations among these edges survive the exchange of
+block size and block count? Seven labels suffice to distinguish the two
+pictures. The relation we use has degree four, and its failure is invisible
+in a comparison of graded characters.
+
+For positive integers $a\ge b$ put $n=ab$ and use the parameter order of
+Zhu~\cite{Zhu}. Our two sets of unordered partitions of $[n]$ are
+\[
+  Y=\Pi_{(b^a)}\quad(a\text{ blocks of size }b),\qquad
+  X=\Pi_{(a^b)}\quad(b\text{ blocks of size }a).
+\]
+Write $P=\C[x_{ij}:1\le i<j\le n]$, with $x_{ij}$ the indicator of a common
+block. For either locus $Z$, let $I(Z)$ be its vanishing ideal and set
+\[
+ J_Z=\gr I(Z)=\langle f^{\rm top}:0\ne f\in I(Z)\rangle,
+ \qquad R_Z=P/J_Z ,
+\]
+where $f^{\rm top}$ is the highest homogeneous part of $f$.
+The ring $R_Z$ is the associated graded of the functions on $Z$ filtered
+by edge degree. Forgetting degree, it affords the permutation representation
+on $Z$ by semisimplicity. Thus $R_Y$ and $R_X$ have Frobenius characteristics
+$h_a[h_b]$ and $h_b[h_a]$, respectively~\cite{Mac,Zhu}.
+
+Foulkes' conjecture~\cite{Foulkes} asks for an $\Sn_n$-linear surjection
+$R_Y\to R_X$. One can further ask that it preserve degree. Zhu proposed
+a specific algebra quotient~\cite[Conjecture~3.2]{Zhu}, namely
+\begin{equation}\label{inclusion}
+                           J_Y\subseteq J_X .
+\end{equation}
+We show that even allowing a change of generators and forgetting the grading
+cannot repair this last proposal.
+
+The distinction persists far from the diagonal. The quadratic
+stabilization theorem of OpenAI~\cite{OpenAI} gives surjectivity of
+$\Sym^a(\Sym^b V)\to\Sym^b(\Sym^a V)$ for $a\ge b(b-1)$ and finite-dimensional complex $V$.
+For each fixed $b\ge3$ our counterexamples include infinitely many
+pairs in that range. The additional constraint here is multiplication
+in the orbit harmonics ring. Even the grading alone can prevent
+a quotient, as we show in \cref{cubic-shift}.
+
+\newpage
+\subhead{The obstruction ideal}
+The image of $J_Y$ in the target measures the failure of \eqref{inclusion}.
+Write
+\[
+            \KM_{a,b}=(J_Y+J_X)/J_X\ \subseteq R_X .
+\]
+The ring $R_X/\KM_{a,b}$ is their largest common quotient under the
+prescribed edge coordinates. In particular, $\KM_{a,b}=0$ is equivalent
+to \eqref{inclusion}.
+
+\begin{main}\label{families}
+In each of the following ranges, $(\KM_{a,b})_d$ contains a copy of
+$S^{(ab-m,a,m-a)}$. A separating polynomial can be chosen on $m$ labels.
+\begin{center}
+\upshape
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Parameters & Labels $m$ & Degree $d$\\
+\midrule
+$a=(k-1)b+s,\quad k\ge2,\quad 2\le s<b$ & $kb+1$ & $k(b-1)$\\
+$a=b+1,\quad b\ge4$ & $2b$ & $2b-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{main}
+\begin{main}\label{rigidity}
+For $a>b\ge3$, a surjective $\C$-algebra homomorphism $R_Y\to R_X$
+exists if and only if \eqref{inclusion} holds. Every such map acts on the
+cotangent space by a relabeling and a common nonzero scalar.
+\end{main}
+\begin{main}\label{smallresult}
+For $3\le b<a<2b$, the inclusion holds exactly at $(4,3)$. The smallest
+failure by number of labels is $(5,3)$. In this case
+\[
+         \KM_{5,3}\simeq S^{(8,5,2)}[4]\ \oplus\ S^{(6,6,3)}[5],
+\]
+where brackets specify degree. The first summand generates the ideal.
+There exists a graded $\Sn_{15}$-linear surjection $R_Y\to R_X$.
+\end{main}
+\noindent
+The proofs of \cref{families,rigidity} use no computation.
+We prove \cref{smallresult} using exact ranks. The pattern in \cref{range} gives a density estimate. For fixed $b$, at most
+$2(T/b+1)$ pairs with $a\le T$ are missed by \cref{families}. Summing gives
+$O(T\log T)$ exceptions among $\sim T^2/2$ pairs.
+\begin{center}
+\includegraphics[width=.92\linewidth]{range.pdf}
+\captionof{figure}{Inclusion for $3\le b\le14$ and $b<a\le30$. Diamonds mark further failures from \cref{cubic-shift} outside \cref{families}.}\label{range}
+\end{center}
+
+\newpage
+\section{A test on marked labels}\label{common}
+The construction has two parts. On $Y$ we ask for too many distinct blocks.
+On $X$ we weight the assignments of a few labels so that every lower-degree
+polynomial has mean zero. The second assertion must hold even for
+polynomials using all $ab$ labels.
+
+For $Z=X,Y$ let $\FF_d(Z)$ be the functions on $Z$ represented by polynomials
+of degree at most $d$, with $\FF_d=0$ for $d<0$. For homogeneous $G\in P_d$,
+\begin{equation}\label{criterion}
+       G\in J_Z\quad\Longleftrightarrow\quad G|_Z\in\FF_{d-1}(Z).
+\end{equation}
+Indeed, in a presentation of $G$ by homogeneous generators of $J_Z$, keep
+the multiples of degree $d$. Replace each top form by the polynomial
+vanishing on $Z$ from which it came. The resulting polynomial vanishes and
+has degree-$d$ part $G$. Conversely, subtract a lower-degree representative.
+This also gives the identification $(R_Z)_d=\FF_d(Z)/\FF_{d-1}(Z)$.
+
+\subhead{A forbidden pattern}
+Choose a set $M$ of $m$ marked labels and a partition $\delta$ of $M$.
+Call the blocks of $\delta$ \emph{units}. For every partition $\rho$ of $M$
+fix one spanning tree in each block and let $E_\rho$ be the product of the
+corresponding edge variables. The monomial $E_\rho$ has degree $m-|\rho|$
+and tests whether the observed partition coarsens $\rho$. Write
+$\rho\ge\delta$ for coarsening. If $r_C$ counts the units in $C\in\rho$, put
+\begin{equation}\label{mobius}
+ F_\delta=\sum_{\substack{\rho\ge\delta\\ |C|\le b\ \forall C\in\rho}}
+ \mu(\delta,\rho) E_\rho,\qquad
+ \mu(\delta,\rho)=\prod_{C\in\rho}(-1)^{r_C-1}(r_C-1)! .
+\end{equation}
+
+\begin{lemma}\label{forbidden}
+If $|\delta|>a$, then $F_\delta|_Y=0$ and
+$\deg F_\delta\le m-\lceil m/b\rceil$.
+\end{lemma}
+\begin{proof}
+Without the size bound, \eqref{mobius} is the indicator of the exact pattern
+$\delta$. To see this, first suppose the observed partition coarsens $\delta$.
+The sum counts signed permutations of the units whose cycles stay inside
+observed blocks. The signs cancel whenever a block contains two or more
+units. If every block contains one unit, just the identity contributes.
+If the observation fails to coarsen $\delta$, every term vanishes.
+
+On $Y$ the exact pattern is impossible, and a block larger than $b$ already
+makes the corresponding monomial zero. We may therefore discard all such
+terms. Every remaining partition has at least $\lceil m/b\rceil$ blocks.
+\end{proof}
+
+\subhead{A three-unit example}
+For three singleton units on $\{1,2,3\}$ the unrestricted expression is
+\[
+  1-(x_{12}+x_{13}+x_{23})+2x_{12}x_{13}.
+\]
+It is $1$ exactly when the three labels are in distinct blocks. The factor
+$2$ counts the cyclic orders on the three units. In general it is the
+\emph{number of units} in $C$ that enters the factorial in \eqref{mobius},
+whereas the \emph{number of labels} controls the size bound.
+
+\subhead{Why unused labels cannot lower the degree}
+Number the blocks of $X$ by $\Z/b$. For any placement $\tau$ of the marks
+into these blocks with loads at most $a$, distribute the remaining labels
+uniformly among the vacant positions. We next show that this averaging
+respects the edge filtration.
+
+\newpage
+\begin{lemma}\label{leaf}
+Conditional on $\tau$, the mean of a degree-$e$ edge polynomial is represented
+on feasible placements by a polynomial of degree at most $e$ in marked
+edges alone. Its degree-$e$ part can be chosen independently of the block
+size for rectangles on the same label set.
+\end{lemma}
+\begin{proof}
+In a monomial remove repeated edges. For an active unmarked label $w$
+choose a neighbor $i$. The identity $x_{iw}x_{wj}=x_{iw}x_{ij}$ makes $w$ a
+leaf. Condition on the placements of all marks and all other active labels,
+a set $S$ excluding $w$. Counting unused positions gives
+\[
+ \mathbb E(x_{iw}\mid \tau_S)
+       =\frac{a-1-\sum_{j\in S\setminus\{i\}}x_{ij}}{n-|S|}.
+\]
+Substitution removes $w$ and never raises degree. Only the constant term
+in the numerator depends on the block size, and it lowers degree. Iterate
+by conditional expectation, using the same choices of neighbors in both
+rectangles.
+\end{proof}
+
+\subhead{A Fourier functional}
+Take $t=m-a$ disjoint ordered pairs $(u_i,v_i)$ in $M$, leaving $p=m-2t$
+single marks. We use this construction only for $0\le t\le m/2$. For
+$\tau:M\to\Z/b$, set $z_j=\exp(2\pi\mathrm i\,\tau(j)/b)$. Choose
+positive integers $h_i$ and put
+\begin{equation}\label{weight}
+ W(\tau)=\prod_{j\in M}z_j\prod_{i=1}^t
+        (z_{v_i}^{h_i}-z_{u_i}^{h_i}),\qquad
+ L(f)=\sum_{\tau:\,W(\tau)\ne0}W(\tau)\,\mathbb E(f\mid\tau).
+\end{equation}
+A nonzero weight forces the two ends of each pair into distinct blocks.
+Hence no block receives more than $m-t=a$ marks. The conditional means
+in \eqref{weight} are all defined.
+
+\begin{lemma}\label{fourier}
+Suppose $m+\sum_i h_i=Rb$ for an integer $R$. Then $L$ annihilates
+$\FF_{m-R-1}(X)$. For $|\rho|=R$, each signed character of $W$ contributes
+its sign times $b^R$ to $L(E_\rho)$ if every block of $\rho$ has total
+exponent $b$, and zero otherwise.
+\end{lemma}
+\begin{proof}
+By \cref{leaf} we can work with marked polynomials. We may now sum over
+\emph{all} placements since infeasible ones have weight zero. Expand $W$
+only after making this extension. In each character the exponents, which
+we call charges, are positive and sum to $Rb$.
+
+For an edge monomial each connected component, including an isolated mark,
+must be placed in one block. Distinct components may choose the same block.
+Summing over the common block of a component gives $b$ if its charge is
+divisible by $b$ and zero otherwise. Thus at most $R$ components can
+survive. Fewer than $m-R$ edges leave more than $R$ components, and with
+exactly $R$ components each must have charge $b$.
+\end{proof}
+
+\subhead{Matching the two bounds}
+If $F|_Y=0$, $\deg F\le m-R$, and $L(F)\ne0$, then the degree of $F$
+is exactly $m-R$. Its top form belongs to $J_Y$ and pairs nontrivially
+with $L$ in $(R_X)_{m-R}$ by \eqref{criterion}. In particular, no rank
+calculation on the full set of $ab$ labels is necessary.
+
+There are two ways to bring the bounds together. In the first family
+we choose $m$ just above a multiple of $b$. This forces one more block in
+every term of \eqref{mobius} while leaving enough room for the differences
+in \eqref{weight}. In the adjacent case we take a linear combination of
+patterns to cancel the last possible degree. We will see in
+\cref{limit} why this extra step matters.
+
+\newpage
+\section{Seven labels and the general construction}\label{general}
+\subhead{The smallest example}
+Take $(a,b)=(5,3)$. Mark two pairs and three single labels, and group
+$u_1,u_2$ into one unit $U$, leaving the other five labels separate.
+The resulting $\delta$ has six units, too many for $Y$. By \cref{forbidden}
+the polynomial $F_\delta$ vanishes there and has degree at most four.
+
+Choose $h_1=h_2=1$. Each character has charge $9$, so \cref{fourier} leaves
+only partitions into three blocks of charge three. A block of $r$ units
+has $(r-1)!$ possible cyclic orders. The two contributing cases are
+shown below. An extra charge on $u_i$ means that the term $-z_{u_i}$
+was chosen in the $i$th difference.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,unit/.style={draw=pine!78!black,fill=pine!8,
+  line width=.55pt,circle,minimum width=5.3mm,inner sep=0pt,font=\small},
+  box/.style={draw=navy!65,rounded corners=3pt,line width=.52pt}]
+\foreach \y in {0,1.02}{
+  \foreach \x in {0,2.63,5.26}{\draw[box] (\x,\y) rectangle ++(2.40,.81);}}
+\node[anchor=east,font=\small] at (-.23,1.425){No extra on $U$};
+\node[anchor=east,font=\small] at (-.23,.405){One extra on $U$};
+\foreach \x in {0,2.63,5.26}{
+  \node[unit] at (\x+.75,1.425){$2$};
+  \node[unit] at (\x+1.65,1.425){$1$};}
+\node[unit,fill=rust!11,draw=rust] at (.75,1.425){$2$};
+\node[unit,fill=rust!11,draw=rust] at (1.2,.405){$3$};
+\node[unit] at (3.38,.405){$2$};
+\node[unit] at (4.28,.405){$1$};
+\foreach \x in {5.76,6.46,7.16}{\node[unit] at (\x,.405){$1$};}
+\node[anchor=west,font=\small] at (7.88,1.425){$+\,3\cdot 2=6$};
+\node[anchor=west,font=\small] at (7.88,.405){$-\,2\cdot4\cdot2=-16$};
+\end{tikzpicture}
+\captionof{figure}{Each circle is a unit labeled by its charge. Each box is a cycle.
+The first box contains $U$. The counts include the Fourier signs.}\label{seven}
+\end{center}
+With no extra charge on $U$, choose one of the three singles to accompany
+it, then match the remaining singles to the two units of charge two.
+With one extra on $U$, choose the pair giving it, match the unit of
+charge two to one of the four units of charge one, and order the three remaining ones cyclically.
+Two extras would overcharge $U$. The common sign in \eqref{mobius} is
+$(-1)^{6-3}=-1$. Consequently
+\[
+                    L(F_\delta)=-3^3(6-16)=270 .
+\]
+By \eqref{criterion} the degree-four part lies in $J_Y\setminus J_X$.
+
+\subhead{A cycle count independent of the distribution}
+For larger rectangles we still expose the cycle containing $U$ first.
+The following identity makes it unnecessary to classify the remaining
+cycles by their charge patterns.
+
+\begin{lemma}\label{cycle}
+Give $N$ labeled objects positive integer charges totaling $kb$. If
+$kb-N<b$, the number of permutations with charge $b$ on every cycle is
+\[
+                T_N=\frac{(N-1)!}{(k-1)!\,b^{k-1}} .
+\]
+\end{lemma}
+\begin{proof}
+Induct lexicographically on the excess $kb-N$ and the number of charges
+above one. At excess zero every cycle has length $b$, giving
+$N!/(b^k k!)=T_N$. Otherwise split a charge $v>1$ into a distinguished
+charge $v-1$ and a new charge one. The split list has count $T_{N+1}=NT_N$.
+Since $v\le b$, the distinguished object cannot be a singleton cycle.
+
+Fix its successor and contract the directed edge, adding the two charges.
+Expansion is unique even when the contracted cycle is a singleton.
+A successor of charge above one yields a list with the original excess and
+one fewer charge above one, hence count $T_N$. A successor of charge one
+recovers the original count $C$ by relabeling. If there are $e\ge1$ such
+choices, then $NT_N=(N-e)T_N+eC$, as desired.
+\end{proof}
+
+\newpage
+\subhead{Choosing the parameters}
+Write $a=(k-1)b+s$ with $k\ge2$ and $2\le s<b$. Put
+\begin{equation}\label{pars}
+ \begin{gathered}
+ m=kb+1,\qquad t=m-a=b+1-s,\qquad p=m-2t,\\
+ r=t-1,\qquad q=s-1,\qquad h=(1^r,q).
+ \end{gathered}
+\end{equation}
+The choice $m=kb+1$ forces at least $k+1$ blocks in \eqref{mobius}. The
+increments in $h$ spend exactly the $b-1$ additional charges needed for
+$R=k+1$ in \cref{fourier}. In particular $r+q=b-1$.
+Group the $t$ first endpoints into one unit $U$ and leave all other marks
+single. There are $a+1$ units. Thus $F_\delta|_Y=0$ and
+$\deg F_\delta\le d=k(b-1)$.
+
+Only the terms with $k+1$ cycles of charge $b$ contribute to $L(F_\delta)$.
+Positive charges enforce the size bound automatically. The geometric
+sums supply $b^{k+1}$ and the common Möbius sign is $(-1)^{a-k}$.
+It remains to count cyclic orders with the signs from the Fourier
+expansion.
+
+\subhead{The cycle through the distinguished unit}
+Choose $-z_{u_i}^{h_i}$ exactly for the indices $i\in A$. Let $V$ consist of
+$A$ together with those indices $i\notin A$ for which $v_i$ joins the cycle
+of $U$. Put
+\[
+         H_V=\sum_{i\in V}h_i,\qquad J=q-H_V,\qquad v=|V|.
+\]
+The cycle has charge $t+H_V+J=b$. Besides $U$ it contains $J$ units, of
+which $v-|A|$ are prescribed. Choose the others from the $p+|A|$ ordinary
+units, then arrange the $J$ units after $U$ in $J!$ orders. The remaining
+$a-J$ objects have charge $kb$ and excess $r+J\le b-1$. Thus
+\cref{cycle} applies.
+
+For fixed $V$ with $J\ge0$, summing the signed choices over $A$ gives
+\begin{align}
+ \sum_{A\subseteq V}(-1)^{|A|}\binom{p+|A|}{J-v+|A|}
+  &=[x^J](1+x)^p\big(x-(1+x)\big)^v \notag\\
+  &=(-1)^v\binom pJ .\label{cancel}
+\end{align}
+Impossible choices have binomial coefficient zero. In particular, all
+dependence on the manner in which an increment entered the cycle has
+disappeared.
+
+\subhead{The case $(7,5)$}
+Here $k=2$, $t=4$ and $q=1$. If $U$ receives no extra charge, it needs
+one of three single marks. The remaining six units form two cycles
+of charge five in $T_6=24$ ways. If $U$ receives one extra charge, in
+four possible ways, its cycle is complete. The remaining seven units
+give $T_7=144$ choices. All further choices overcharge $U$. Restoring
+the signs and the three geometric sums gives
+\[
+                        5^3(4\cdot144-3\cdot24)=63\,000 .
+\]
+
+\newpage
+\subhead{Evaluating the signed count}
+Set $B=(k-1)b$ and $f(j)=\fall{B+j}{r}$, where
+$\fall{x}{r}=x(x-1)\cdots(x-r+1)$. We have
+$p=(k-2)b+2s-1\ge q$, and for $J=q-H_V$,
+\[
+            \frac{(a-J-1)!}{(p-J)!}=f(H_V).
+\]
+Multiplying \eqref{cancel} by the two cycle counts gives
+\begin{align}
+ L(F_\delta)
+ &=(-1)^{a-k} b^{k+1}
+    \sum_{V:\,H_V\le q}(-1)^{|V|}\binom pJ J!
+       \frac{(a-J-1)!}{(k-1)!\,b^{k-1}} \notag\\
+ &=(-1)^{a-k}\frac{b^2 p!}{(k-1)!}
+    \left[\sum_{j=0}^{\min(r,q)}(-1)^j\binom rj f(j)-f(q)\right].
+    \label{formula}
+\end{align}
+Indeed, a set $V$ containing the last increment $q$ cannot contain another
+increment. This gives the final subtraction, even when $q=1$.
+
+\begin{proposition}\label[proposition]{residue}
+For the parameters in \eqref{pars}, the degree-$k(b-1)$ part of $F_\delta$
+belongs to $J_Y\setminus J_X$.
+\end{proposition}
+\begin{proof}
+It remains to show that the bracket in \eqref{formula} is nonzero.
+If $q\ge r$ the alternating sum is $(-1)^r r!$, the signed $r$th difference
+of a monic polynomial of degree $r$. But $f(q)>r!$, since $B\ge b>r$.
+
+Suppose $1\le q<r$. Vandermonde's identity gives
+\[
+                    f(j)=r!\sum_{\ell=0}^r
+                       \binom B{r-\ell}\binom j\ell .
+\]
+For $0\le\ell\le q$, factoring out $\binom r\ell$ and telescoping by
+Pascal's identity yields
+\begin{align*}
+ \sum_{j=0}^q(-1)^j\binom rj\binom j\ell
+ &=(-1)^q\binom r\ell\binom{r-\ell-1}{q-\ell}\\
+ &=(-1)^q\binom q\ell\binom{r-1}q\frac r{r-\ell}.
+\end{align*}
+All contributions have the same sign. Each has magnitude at least that
+of its counterpart in $f(q)$, with strict inequality for $\ell=1$.
+Consequently the magnitude of the alternating sum exceeds $f(q)$.
+Now apply \cref{fourier} and \eqref{criterion}.
+\end{proof}
+
+\subhead{Gap two}
+For $a=b+2$, formula \eqref{formula} reduces to
+\[
+                 L(F_\delta)=(-1)^{b+1} b^3(b^2-4)(b-1)! .
+\]
+This gives $270$ for $(5,3)$ and $63\,000$ for $(7,5)$. The two cases use
+seven and eleven marks, respectively.
+
+\newpage
+\section{Why the adjacent case is different}\label{adjacent}
+The restriction on the remainder in \cref{residue} is intrinsic to one
+version of the argument. The next proposition describes that version
+precisely. It imposes no restriction on other ways of finding relations.
+
+\begin{proposition}\label[proposition]{limit}
+Suppose $|\delta|>a$ and put $R=\lceil m/b\rceil$. Replace $W$ in
+\eqref{weight} by any linear combination of characters with positive
+integer exponents of sum $Rb$, vanishing pointwise on every infeasible
+placement. If $L(F_\delta)\ne0$, then $a\bmod b\ge2$.
+\end{proposition}
+\begin{proof}
+Write $a=\ell b+s$ with $0\le s<b$. Since $m>a$, we have $R\ge \ell+1$.
+If $R=\ell+1$, compress each character's charges onto the units of $\delta$.
+The excess is $Rb-|\delta|<b$. A cycle of charge $b$ automatically meets
+the size bound. By \cref{cycle}, the unsigned count for every character is
+the same. The common Möbius sign and geometric factor are independent of
+the character as well. The coefficients sum to zero, as seen by evaluating $W$ on the infeasible
+constant placement in slot zero.
+
+If $R\ge \ell+2$, divide $W$ by $\prod_{j\in M}z_j$. On the grid of $b$th
+roots the resulting polynomial has degree at most $E=Rb-m\le b-1$.
+It vanishes whenever fewer than $m-a$ coordinates differ from $1$.
+A polynomial of degree at most $E$ on a product grid is determined by
+its values where at most $E$ coordinates differ from the base point.
+Indeed, write it as a sum of monomials in $z_j-1$ and recover the sum
+with each fixed support by inclusion-exclusion on that support.
+Thus $b-1\ge E\ge m-a\ge b+1-s$, which gives $s\ge2$.
+\end{proof}
+
+\subhead{Removing an entire degree}
+At $a=b+1$ take $m=2b$ and $t=b-1$. The automatic bound from
+\cref{forbidden} is $2b-2$. We will lower it to $2b-3$ by eliminating
+every balanced cut into two blocks of size $b$. This lets us use charge
+$3b$ instead of $2b$. Set $h=(1^{t-1},2)$, leaving two single marks.
+
+Let $U=\{u_1,\ldots,u_t\}$. Write $A_1(U)$ for
+$(-1)^{|\delta|}F_\delta$ with $U$ one unit and all other marks single.
+For even $t\ge4$, define $A_2(U)$ by averaging the same normalized
+polynomial over splittings of $U$ into $D$ and $U\setminus D$ with $|D|=2$.
+There are $b+2$ units in the first pattern and $b+3$ in the second,
+so both vanish on $Y$. Write
+\[
+                \Alt=\prod_{i=1}^t(1-(u_i\,v_i)).
+\]
+Here $\Alt$ varies the selected endpoints in the patterns. Keep the same
+tree for each $\rho$ throughout, so cancellation of its coefficient is a
+polynomial identity.
+
+For example, at $(6,5)$ we have four pairs. On a balanced cut separating
+the pairs the two alternated coefficients are $48$ and $168$, in a
+suitable orientation. The combination $4\cdot168-14\cdot48$ vanishes.
+On a cut of sizes $4$ and $6$ the same combination is
+$4\cdot252-14\cdot132=-840$. The next proof explains both numbers and
+why it is precisely the unbalanced cut that survives the Fourier test.
+
+\newpage
+\begin{proposition}\label[proposition]{adjacentprop}
+For $a=b+1$ with $b\ge4$, put
+\begin{equation}\label{alt}
+ F=\begin{cases}
+ \Alt A_1(U),&t\text{ odd},\\
+ \Alt\big(tA_2(U)-(2t+6)A_1(U)\big),&t\text{ even}.
+ \end{cases}
+\end{equation}
+Then $\deg F=2b-3$ and $F^{\rm top}\in J_Y\setminus J_X$.
+\end{proposition}
+\begin{proof}
+Temporarily allow all block sizes in \eqref{mobius}. A cut with the ends
+of a pair on the same side cancels by toggling that pair. For a cut
+separating all pairs, orient them so the first side, of size $x$, contains
+every $u_i$ and the second, of size $y$, contains every $v_i$. Each
+reversal changes the sign.
+
+The coefficients in $\Alt A_1$ and $\Alt A_2$ for this orientation are
+\begin{align*}
+ D_1(x,y)&=(x-t)!(y-1)!+(-1)^t(y-t)!(x-1)!,\\
+ D_2(x,y)&=(x-t+1)!(y-1)!+(y-t+1)!(x-1)!\\
+          &\quad +(x-2)!(y-t+2)!+(y-2)!(x-t+2)! .
+\end{align*}
+In the first expression the selected endpoints must all lie on one side.
+In the second, used only for even $t$, the two groups go either together
+or apart, in two ways each. Their sizes are both even. The formula is
+independent of the chosen $D$, and normalization removes the Möbius sign.
+
+After truncation the only terms above degree $2b-3$ are balanced cuts.
+For odd $t$, $D_1(b,b)=0$. For even $t$,
+\[
+      D_1(b,b)=2t!,\qquad D_2(b,b)=4t!+12(t-1)! .
+\]
+This explains the coefficients of \eqref{alt}. Write $D(x,y)$ for the
+combination of $D_1,D_2$ used there. At the first unbalanced cut,
+\[
+ D(t,t+2)=
+ \begin{cases}
+ (t-1)!\,[t(t+1)-2],&t\text{ odd},\\
+ -(t-2)!(t+1)\,[t(t+4)(t-1)-12],&t\text{ even}.
+ \end{cases}
+\]
+Both values are nonzero.
+
+The unrestricted indicators vanish on every assignment to $b$ slots.
+Thus we may evaluate the negative of the omitted terms. A block larger
+than $b$ consumes at least $2b$ charge in a surviving term. One-block
+terms cancel, leaving only cuts of charges $b,2b$.
+
+By alternation the $2^t$ signed characters give equal contributions. Use
+the character adding charge to each $v_i$. The side of charge $b=t+1$
+contains an endpoint from every pair. Taking one single mark would give
+a balanced cut. It must instead take precisely one $v_i$ with $i<t$,
+reversing one pair and leaving both singles on the other side. The sign
+of this reversal cancels the minus sign for omission. Hence
+\[
+                       L(F)=2^t b^2(t-1)D(t,t+2)\ne0 .
+\]
+Since $R=3$, \cref{fourier} and \eqref{criterion} give the claim.
+\end{proof}
+
+\newpage
+\section{Locating the failure in the character}\label{location}
+So far we have exhibited elements of $\KM_{a,b}$. To locate them in a
+specific irreducible representation, we use two properties of the test.
+It alternates on $t$ pairs, and it vanishes whenever one mark is forgotten.
+The first property determines the lower two rows of the diagram. The second
+determines its first row.
+
+Write $T=[n]\setminus M$ and $w=|T|=n-m$. Set $V=(R_X)_d$ and
+$K=(\KM_{a,b})_d$. By \cref{fourier}, $L$ descends to $V$.
+In the first construction replace $F_\delta$ by $\Alt F_\delta$. This
+multiplies its pairing with $L$ by $2^t$, since each transposition of a
+pair negates the weight. The adjacent witness is already alternated.
+
+\subhead{The lower rows}
+In both cases the degree-$d$ class before alternation depends equivariantly
+on the selected $t$-subset of $M$. In the adjacent case we take the
+degree-$d$ part term by term, whether or not higher terms occur before
+alternation. The particular trees are irrelevant in $V$ since all trees
+for a given partition have the same degree and the same evaluation.
+
+By Pieri, the permutation module on $t$-subsets contains exactly the
+types $(m-j,j)$ for $0\le j\le t$, once each. Here $m\ge2t$. The operator
+$\Alt$ kills every type with $j<t$. Indeed, such a type occurs in the
+module on $j$-subsets, and each $j$-subset misses some pair entirely.
+Thus the alternated class in $K^{\Sn_T}$ has $\Sn_M$-type $(a,t)$.
+
+\subhead{Forgetting a mark}
+For $i\in M$, average a polynomial representing a class in
+$V^{\Sn_{T\cup\{i\}}}$ over this subgroup. The resulting representative has
+the same degree bound. Its evaluation depends only on the partition of
+$M\setminus\{i\}$, as any matching of the observed blocks extends by a
+permutation of the remaining labels. Extend this function arbitrarily
+to infeasible placements of those $m-1$ marks.
+
+When summing against $W$ we may now sum over all slots for $i$.
+Every character in either construction has exponent between $1$ and $b-1$
+at $i$. Therefore
+\begin{equation}\label{forget}
+            L\big(V^{\Sn_{T\cup\{i\}}}\big)=0
+               \qquad (i\in M).
+\end{equation}
+
+\subhead{The first row}
+Use an invariant Hermitian form on $V$. Let $P_i$ be the orthogonal
+projection onto $V^{\Sn_{T\cup\{i\}}}$. On $V^{\Sn_T}$ coset representatives $1,(u\,i)$
+with $u\in T$ give the operator
+\begin{equation}\label{content}
+      (w+1)\sum_{i\in M}P_i
+       =m\,\mathrm{Id}+\sum_{u\in T,\ i\in M}(u\,i).
+\end{equation}
+To use this formula, observe that the double sum is a difference of
+three central elements in the respective group algebras. Take all
+transpositions of $[n]$ and remove the transpositions internal to $T$
+and those internal to $M$. Each of these sums acts by a known scalar
+once we specify the ambient shape and the marked shape.
+
+\newpage
+Inside $S^\lambda$, the $\Sn_T$-invariants contain one copy of $S^\eta$
+for each horizontal $w$-strip $\lambda/\eta$, by Pieri and Frobenius
+reciprocity. Let $C$ be its set of columns, and let $h_j=\lambda'_j$.
+The sum of all transpositions acts on a Specht module by total content,
+the sum of column minus row over its cells~\cite[Lemma~2.3]{EM}.
+Subtracting the sums internal to $T$ and $M$ shows that
+\eqref{content} acts on this copy by
+\begin{align*}
+ m+\sum_{j\in C}(j-h_j)-\binom w2
+ &=\sum_{\substack{1\le j\le\lambda_1\\ j\notin C}}h_j
+      +\sum_{j\in C}(j-1)-\binom w2 .
+\end{align*}
+The last two terms together are nonnegative since $C$ consists of $w$
+distinct positive integers. The scalar vanishes exactly when
+$\lambda_1=w$, in which case the strip uses every column and
+$\eta=(\lambda_2,\lambda_3,\ldots)$.
+
+By \eqref{forget}, $L$ vanishes on the image of \eqref{content}.
+Its nonzero pairing on $K^{\Sn_T}$ of type $(a,t)$ forces
+$\lambda=(n-m,a,t)$. This is a partition since $a(b-2)\ge t$.
+Together with \cref{residue,adjacentprop}, this proves \cref{families}.
+\hfill$\square$
+
+\begin{center}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+$(a,b)$ & $m$ & $d$ & $L(F)$ & Shape in $(\KM_{a,b})_d$\\
+\midrule
+$(5,3)$ & 7 & 4 & $270$ & $(8,5,2)$\\
+$(5,4)$ & 8 & 5 & $5\,120$ & $(12,5,3)$\\
+$(6,5)$ & 10 & 7 & $-1\,008\,000$ & $(20,6,4)$\\
+$(7,5)$ & 11 & 8 & $63\,000$ & $(24,7,4)$\\
+$(12,5)$ & 16 & 12 & $1\,632\,960\,000$ & $(44,12,4)$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Sample pairings, using the single indicator of \eqref{formula}
+before alternation and the adjacent combination of \eqref{alt}.}
+\end{center}
+
+\subhead{What a nonzero pairing detects}
+An irreducible in $K$ measures a discrepancy between two kernels on the
+\emph{same} polynomial space. Its multiplicity in the source quotient
+can nevertheless equal its multiplicity in the target. If the common
+polynomial space has two copies of an irreducible, two distinct quotients
+can each retain a single copy. We will see this phenomenon twice at
+$(5,3)$ in \cref{small}.
+
+There is still a natural algebraic question. If the specified edge map
+fails, could another choice of degree-one generators, or even a nonlinear
+change of coordinates, give a quotient? The square-zero elements of
+degree one provide a way to reconstruct the edges intrinsically.
+
+\newpage
+\section{Reconstructing the edges}\label{rigidsec}
+Suppose $a>b\ge3$. Let $e_{ij}$ denote the class of $x_{ij}$ in either
+ring. Since $x_{ij}^2=x_{ij}$ on both loci, $e_{ij}^2=0$. The ideal
+$\mathfrak m$ of positive-degree elements is therefore nilpotent and is the
+unique maximal ideal. Both algebras are generated in degree one, so
+$\mathfrak m^j$ is the sum of the components of degree at least $j$.
+A surjection takes these powers onto their target counterparts.
+Passing to the associated graded for $\mathfrak m$ gives a graded
+surjection between the original graded algebras. Its action in degree
+one is the map on cotangent spaces $\mathfrak m/\mathfrak m^2$.
+
+Our goal is to recognize the edge lines in degree one without naming
+the generators. There are other elements whose square vanishes, even
+inside the span of three edges. We first show that every such element
+is confined to a triangle. Intersections of the triangle spans will
+then distinguish the edges.
+
+\subhead{Differences of edge weights}
+For $f=\sum_{i<j}c_{ij}x_{ij}$, write $c_{ji}=c_{ij}$ and define
+\[
+ D_{uv;ij}(c)=c_{ui}-c_{uj}-c_{vi}+c_{vj}
+\]
+on four distinct labels.
+
+\begin{lemma}\label{linear}
+In either rectangle the linear kernel consists of the weights
+$c_{ij}=r_i+r_j$. In particular, any graded surjection is an isomorphism
+in degree one, and the edges on any set of at most $n-2$ labels are
+linearly independent in that degree.
+\end{lemma}
+\begin{proof}
+If $f$ is constant on the locus, independently switch $(u,v)$ and $(i,j)$
+between two blocks, putting one endpoint of each pair in each block.
+The mixed difference is $\pm2D_{uv;ij}(c)$, hence zero.
+
+If all these differences vanish, fix $o$. Then $c_{ij}-c_{oj}$ is
+independent of $j\ne o,i$. By symmetry it equals $c_{oi}+s$ for a
+constant $s$. Take $r_o=-s/2$ and $r_i=c_{oi}+s/2$ otherwise.
+Conversely such weights give a constant by the constant row sums.
+This proves the first claim by \eqref{criterion}. The kernels coincide.
+For the independence assertion, a nonzero coefficient on a supported
+edge would give a nonzero difference using two outside labels.
+\end{proof}
+
+\begin{lemma}\label{triangles}
+Every square-zero element of $(R_X)_1$ belongs to the span of the
+three edges of some triangle.
+\end{lemma}
+\begin{proof}
+Let the element be represented by $f$ as above. By \eqref{criterion},
+$f^2$ agrees on $X$ with an affine linear function of the edge indicators.
+
+\emph{Step 1. Two nonzero differences cannot use disjoint quadruples.}
+Choose four disjoint ordered pairs, numbered $1,2,3,4$. Switch each pair
+independently between its two assigned blocks, using a bit $s_i$.
+Let $d_i$ be the change in the unit block vector of the first endpoint
+when $s_i$ moves from zero to one. The other endpoint changes by $-d_i$.
+An edge is a dot product of block vectors. Thus $f$ on the Boolean cube
+is multilinear of degree at most two, with $s_i s_j$ coefficient
+$(d_i\cdot d_j)D_{ij}$, where $D_{ij}$ uses ordered pairs $i,j$.
+
+\newpage
+Use blocks $A,B$ for pairs 1 and 2 and $A,C$ for pairs 3 and 4,
+moving the first endpoint into $A$ each time. This requires four
+positions in $A$ and two each in $B,C$, available since $a\ge4$ and
+$b\ge3$. Write
+\[
+        P_0=D_{12}D_{34},\quad Q_0=D_{13}D_{24},\quad R_0=D_{14}D_{23}.
+\]
+The coefficient of $s_1s_2s_3s_4$ in $f^2$ is $2(4P_0+Q_0+R_0)$.
+It vanishes because an affine linear combination of the edges has degree
+at most two in the bits. Regrouping the four pairs gives
+\[
+ \begin{pmatrix}4&1&1\\1&4&1\\1&1&4\end{pmatrix}
+ \begin{pmatrix}P_0\\Q_0\\R_0\end{pmatrix}=0 .
+\]
+The matrix is invertible, proving the claim.
+
+\emph{Step 2. We may choose coefficients supported on a triangle or a star.}
+We use the following observation on a set of at least five points. If
+two nonconstant functions have no disjoint pairs on which they respectively
+vary, they are constant off a common exceptional point. Indeed, choose
+$i,j$ differing for the first function. The second is constant off $\{i,j\}$
+and differs from this constant at, say, $i$. It varies on $\{i,p\}$
+for every $p$ outside $\{i,j\}$. Hence the first function is constant off
+each such pair, with the same value at $j$. It is therefore constant
+off $i$, and the same follows for the second. This argument also applies
+to a function paired with itself.
+
+For a nonzero class choose a quadruple $Q$ with a nonzero difference.
+All differences on $T=[n]\setminus Q$ vanish. By the calculation in
+\cref{linear} we can subtract vertex weights to clear all entries inside
+$T$. This changes $f$ only by a constant on $X$. Two rows from distinct
+vertices of $Q$, restricted to $T$, cannot vary on disjoint pairs.
+Padding each with a different unused label of $T$ would contradict
+Step 1. Here $|T|\ge8$.
+
+If at least two rows vary, the observation gives one common exceptional
+label. Subtract row constants at $Q$ to leave support on at most five
+labels. This also works if no row varies. Two disjoint supported edges
+could now be padded by four unused labels, contradicting Step 1.
+If exactly one row varies, clear the other rows. An internal edge of $Q$
+missing the varying vertex could be padded by two unused labels of $T$,
+disjoint from a difference witnessing variation in the row. Thus in every
+case the supported edges intersect pairwise. Such a family lies in a
+star or a triangle.
+
+\emph{Step 3. A star reduces to an edge.}
+Suppose $f=\sum_{i\ne u}d_i x_{ui}$. Fix the block of $u$. Then $f^2$
+is constant as the remaining blocks vary. For any four labels avoiding $u$,
+we can choose the fixed block to miss all four and perform the two
+switches of \cref{linear} in two other blocks. Thus in an affine linear
+representative of $f^2$ every difference avoiding $u$ vanishes.
+
+\newpage
+Subtracting vertex weights off $u$ now shows that for every $(a-1)$-set
+$S$ of the other labels,
+\[
+                 \left(\sum_{i\in S}d_i\right)^2
+                        =c+\sum_{i\in S}\beta_i .
+\]
+Fix $a-3$ labels and choose one from each of two further pairs
+$\{i,j\},\{p,q\}$. The mixed difference gives
+$2(d_i-d_j)(d_p-d_q)=0$. The observation in Step 2 implies that the $d_i$
+are constant except possibly at one label. Subtract the row sum to leave
+at most one edge.
+\end{proof}
+
+\begin{proof}[Proof of \cref{rigidity}]
+On a triangle with edge classes $e,f,g$ we have $ef=eg=fg$ because all
+three products test the same triple. Since each edge squares to zero, each
+point on the following curve has square zero.
+\begin{equation}\label{curve}
+                    (1+z)e+z(1+z)f-zg,\qquad z\in\C.
+\end{equation}
+Under the graded surjection the images belong to the finite union of
+target triangle spans by \cref{triangles}. One such span contains the
+images for infinitely many $z$. Reducing modulo this span gives a
+vector-valued polynomial with infinitely many roots. Its coefficients
+vanish. The three coefficients of \eqref{curve} span the source triangle,
+so that entire span maps into the chosen target triangle span.
+By \cref{linear} the map is invertible in degree one. It therefore
+permutes the triangle spans.
+
+Two distinct triangle spans intersect in the line of a shared edge or in
+zero, by independence on at most six labels. This recovers all edge
+lines. Two of them are incident exactly when some triangle span contains
+both. The pairwise incident families of $n-1>3$ edges are precisely the
+full stars. The permutation of these stars recovers a permutation of the
+labels, since each edge is the intersection of two stars.
+
+Undoing this permutation gives $e_{ij}\mapsto\lambda_{ij}e_{ij}$.
+A linear relation supported on one star has constant coefficients there,
+by \cref{linear}. Applying this to the row sums shows that all
+$\lambda_{ij}$ equal a common nonzero scalar $\lambda$. Thus every
+homogeneous source relation of degree $d$ yields the identical target
+relation times $\lambda^d$. This proves \eqref{inclusion}. Conversely,
+the inclusion gives the desired quotient.
+\end{proof}
+
+\subhead{A consequence for truncated rings}
+If a witness has degree $d\ge2$, even the quotient rings obtained by
+discarding all degrees above $d$ admit no surjection in the proposed
+direction. Indeed, the reconstruction uses only degrees one and two.
+The induced map in degree $d$ would then carry the separating relation
+to a nonzero scalar multiple of its target class.
+
+\newpage
+\section{The cases (4,3) and (5,3)}\label{small}
+In the interval $3\le b<a<2b$, the only pair missed by \cref{families}
+is $(4,3)$. We treat it together with $(5,3)$. All calculations below
+use exact ranks over $\mathbb Q$. We describe the matrices explicitly,
+including how the two filtrations interact.
+
+\subhead{Simultaneous evaluation}
+Let $D_d$ be the image of $P_d$ in $(R_Y)_d\oplus(R_X)_d$. Projection
+onto the first factor gives an exact sequence
+\begin{equation}\label{ses}
+  0\longrightarrow (\KM_{a,b})_d\longrightarrow D_d
+    \longrightarrow (R_Y)_d\longrightarrow0.
+\end{equation}
+For $b=3$, color the labels in three classes of size $a$ and let
+$H=\Sn_a^3$ permute labels within colors. The functions on $X$ embed,
+by pullback, into the permutation module on ordered triples of $a$-sets
+partitioning $[3a]$. This module is $\operatorname{Ind}_H^{\Sn_{3a}}\mathbf1$.
+By Frobenius reciprocity every irreducible in $R_X$ has nonzero
+$H$-invariants. Thus $H$-invariants detect whether the kernel in
+\eqref{ses} vanishes. Taking invariants is exact by averaging.
+
+\subhead{The matrices}
+Allow general color totals $\mu=(\mu_1,\mu_2,\mu_3)$, and write
+$H_\mu=\prod_i\Sn_{\mu_i}$. An $H_\mu$-orbit is determined by the
+multiset of triples $z(C)$ of color counts in the blocks $C$.
+The triples sum to $\mu$ and each has total equal to the block size.
+Every such multiset occurs. For $\alpha\in\Z_{\ge0}^3$ with
+$|\alpha|\ge2$, set
+\[
+       P_\alpha=\sum_C z(C)^\alpha,\qquad
+       \operatorname{cost}(P_\alpha)=|\alpha|-1.
+\]
+Use all products $M=\prod_\ell P_{\alpha_\ell}$ of total cost $d$ with
+$\sum_\ell\alpha_\ell\le\mu$ coordinatewise, including $1$ at cost zero.
+Write $v_Z(M)$ for their rows of values on the profiles of $Z$.
+
+\begin{lemma}\label{matrices}
+The rows $v_Z(M)$ of cost at most $d$ span $\FF_d(Z)^{H_\mu}$.
+Modulo the separate lower-cost row spaces, the paired rows
+$(v_Y(M),v_X(M))$ of cost $d$ span $D_d^{H_\mu}$.
+\end{lemma}
+\begin{proof}
+Each $P_\alpha$ is realized by a common edge polynomial. Sum the product
+of edges of a star over ordered tuples with the prescribed colors,
+allowing repetitions and setting $x_{ii}=1$. Its degree is at most the
+cost, and the sum counts tuples contained in one block.
+
+Conversely, average any edge monomial over $H_\mu$. This is an average
+over injections of its vertices into the appropriate colors.
+Inclusion-exclusion on coincidences within a color gives unrestricted
+sums on graphs with vertices identified. Each connected component with
+color content $\alpha$ contributes $P_\alpha$, with singleton components
+contributing constants. It requires at least $|\alpha|-1$ original edges.
+The coefficients, including the normalizing denominators, are common to
+both loci. Lower costs disappear upon passing to degree $d$ on each side.
+The star construction proves the reverse inclusion there as well.
+\end{proof}
+
+\newpage
+\subhead{Rank increments}
+Let $B_Z$ denote the span of the rows of cost below $d$. Record the
+rank increase when all rows of cost $d$ are appended to $B_Z$. For the
+simultaneous column start from
+\[
+                   (B_Y,0)+(0,B_X)
+\]
+and append the paired rows. Starting instead from paired lower rows
+would incorrectly require the two lower-degree representatives to agree.
+The following table uses all three colors in \cref{matrices}.
+
+For example, at $(5,3)$ take profiles consisting of five triples of sum
+three on $Y$, or three triples of sum five on $X$. In each case the
+column sums are $(5,5,5)$. Through degree three the separate spans have
+dimensions $33$ and $31$. In degree four the $454$ paired rows raise
+their direct sum from dimension $64$ to $83$, an increase of $19$.
+The separate source rank increases by $15$. By \eqref{ses}, subtracting this
+increase from $19$ gives the dimension of the invariant obstruction.
+\begin{center}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Pair & Degree & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+$(4,3)$ & Products &1&6&31&119&364&855\\
+ & $\dim (R_Y)_d^H$ &1&3&10&10&1&0\\
+ & $\dim (R_X)_d^H$ &1&3&10&8&1&0\\
+ & $\dim D_d^H$ &1&3&10&10&1&0\\
+\midrule
+$(5,3)$ & Products &1&6&31&128&454&1353\\
+ & $\dim (R_Y)_d^H$ &1&3&10&19&15&1\\
+ & $\dim (R_X)_d^H$ &1&3&10&17&8&1\\
+ & $\dim D_d^H$ &1&3&10&19&19&2\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Equal color classes. The profile counts for $(Y,X)$ are
+$(25,23)$ and $(49,40)$, respectively. Both filtrations reach full rank.}
+\label{ranks}
+\end{center}
+
+At $(4,3)$ the first and simultaneous rank increments coincide in
+every degree, proving \eqref{inclusion}. If $b=1$ both ideals are the
+homogeneous maximal ideal. Zhu proves the inclusion for $b=2$
+\cite[Theorem~3.4]{Zhu}, and equal parameters give equal loci. This proves
+the classification and the asserted minimality by label count.
+
+At $(5,3)$ the dimensions of the invariant kernel are $4$ in degree four
+and $1$ in degree five, and zero elsewhere. By \cref{families} the full
+degree-four piece $(\KM_{5,3})_4$ contains $S^{(8,5,2)}$. Its $H$-invariants already have dimension
+four. Indeed, in $h_5^3$ the intermediate shapes leading to $(8,5,2)$ by
+three horizontal strips are $(10-j,j)$ for $j=2,3,4,5$, each once.
+It follows that $(\KM_{5,3})_4=S^{(8,5,2)}$ up to isomorphism.
+
+\newpage
+\subhead{Equal multiplicities and distinct kernels}
+For a graded module $V$ write $r_d^V(\mu)=\dim V_d^{H_\mu}$, with negative
+color counts giving zero. By Jacobi--Trudi and Frobenius reciprocity the
+multiplicity for a shape $\lambda$ of at most three rows is
+\begin{equation}\label{JT}
+ [V_d:S^\lambda]=\sum_{\sigma\in\Sn_3}
+       \operatorname{sgn}(\sigma)\,
+       r_d^V\big((\lambda_i-i+\sigma(i))_{i=1}^3\big).
+\end{equation}
+The same calculation applies to $D=\bigoplus_d D_d$. In computing the
+ranks for unequal colors we may eliminate the largest color by \cref{leaf}
+and use \cref{matrices} on the remaining two colors. The terms involving
+the block size have lower degree, as required for simultaneous evaluation.
+
+For $(8,5,2)$ in degree four the only nonzero triples of ranks
+$(r_d^{R_Y},r_d^{R_X},r_d^D)$ in \eqref{JT} are
+\[
+\begin{array}{c|ccc}
+ \mu &(8,5,2)&(8,6,1)&(9,4,2)\\ \hline
+ \text{ranks}&(3,2,4)&(1,1,1)&(1,0,1)\\
+ \text{sign}&+&-&-
+\end{array}
+\]
+For $(6,6,3)$ in degree five only the identity permutation contributes,
+with ranks $(1,1,2)$.
+
+\begin{center}
+\begin{tabular}{@{}ccrrrr@{}}
+\toprule
+Degree & Shape & $R_Y$ & $R_X$ & $D$ & $\KM_{5,3}$\\
+\midrule
+4 & $(8,5,2)$ & 1&1&2&1\\
+5 & $(6,6,3)$ & 1&1&2&1\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The two types supporting the obstruction at $(5,3)$.
+The entries are multiplicities.}\label{multiplicities}
+\end{center}
+The second row accounts for the one remaining invariant dimension
+in \cref{ranks}. On every other type in every degree, projection from
+$D_d$ to $(R_Y)_d$ is an isomorphism and projection to $(R_X)_d$ is
+surjective. On the two exceptional types the separate multiplicities
+agree. Semisimplicity therefore gives a graded equivariant linear
+surjection $R_Y\to R_X$.
+
+\subhead{One generator up to relabeling}
+Return to colors $(5,5,5)$ and abbreviate $P_{(i,j,0)}$ to $P_{ij}$.
+Use the common star representatives to form the cost-four expression
+\begin{equation}\label{product}
+          G=4P_{02}P_{20}P_{30}+3P_{12}P_{20}^{\,2}-4P_{12}P_{30}.
+\end{equation}
+Adjoining $G$ to the rows below cost four changes their rank on $Y$
+from $33$ to $33$ and on $X$ from $31$ to $32$. Adjoining $P_{02}G$
+to the rows below cost five gives $48$ to $48$ and $39$ to $40$,
+respectively. Thus the degree-four class of $G$ lies in the obstruction
+ideal and multiplication by the degree-one class of $P_{02}$ is nonzero
+on it. This test uses only the ranks of four individual augmented matrices.
+
+Both pieces of the ideal are irreducible. Consequently the translates of
+the degree-four class generate the entire ideal, as do the translates of
+the seven-label witness in \cref{general}. This completes the proof of
+\cref{smallresult}. \hfill$\square$
+
+\newpage
+\section{A failure of graded character comparison}\label{graded-obstruction}
+At $(5,3)$ the two graded characters allow a surjection even though the
+edge relations preclude one. At $(6,3)$ a single copy of $S^{(8,8,2)}$
+occurs on each side, but in different degrees. The same shift persists
+for infinitely many cubic rectangles.
+
+Write $[R_Z:S^\lambda]_q$ for the polynomial recording the multiplicity
+of $S^\lambda$ in each degree. The variable $q$ records edge degree.
+
+\begin{main}\label{cubic-shift}
+Let $a=4k+2$, $b=3$, $k\ge1$, $L=6k+2$, and $\lambda=(L,L,2)$. Then
+\[
+       [R_X:S^\lambda]_q=q^{3k+2},\qquad
+       [R_Y:S^\lambda]_q=q^{3k+3}.
+\]
+In particular no graded $\Sn_{3a}$-linear surjection $R_Y\to R_X$ exists.
+\end{main}
+
+\begin{proof}
+Consider a rectangle $Z$ of $r$ blocks of size $c$, with $rc=n$.
+For a shape $(n-u-v,u,v)$ give the labels colors $z,x,y$ in these
+numbers. Masses on $Z$ invariant under permutations within colors are
+specified by their total masses on block profiles. Write $(i_s,j_s)$
+for the numbers of $x,y$ labels in block $s$. Record the unit mass
+on this profile as the monomial $\prod_{s=1}^r c_{i_sj_s}$, where
+$c_{ij}=z^{c-i-j}x^iy^j\in\Sym^c\C^3$. Equivalently, record it as the average of
+$\prod_s x_s^{i_s}y_s^{j_s}$ over the permutations of the $r$ sites.
+
+The multiplicity space in the dual of the functions on $Z$ is realized
+on these masses by imposing
+\[
+  \sum_s\partial_{x_s}F=\sum_s\partial_{y_s}F
+      =\sum_s x_s\partial_{y_s}F=0.
+\]
+Indeed, tensoring the mass module over $\C[\Sn_n]$ with
+$(\C^3)^{\otimes n}$ gives $\Sym^r(\Sym^c\C^3)$ by the block stabilizer.
+In the chosen weight this identifies a color-invariant mass with its
+profile polynomial. The displayed operators are the three raising
+operators, so Schur--Weyl duality gives the assertion. The same
+construction applies to restriction of masses to $\FF_d(Z)$, a
+surjective equivariant map. By semisimplicity the rank of restriction
+on this highest space is the cumulative multiplicity through degree $d$.
+
+We may average the test polynomial over permutations of the $z$ labels.
+By \cref{leaf}, it suffices to test forests on the $m=u+v$ labels of
+colors $x,y$, including isolated labels. Indeed a spanning tree imposes precisely
+the same equalities as its connected component. For a forest whose component
+color counts form the multiset $\rho$, its value against the mass $F$ is
+\[
+  \frac{1}{u!v!}\left\langle F,\prod_{(i,j)\in\rho}p_{ij}\right\rangle,
+  \qquad p_{ij}=\sum_s x_s^iy_s^j,\qquad
+  \langle F,P\rangle=F(\partial)P\big|_0 .
+\]
+Each term assigns components to sites. For matching exponents the
+factorials from differentiation count the permutations of each color
+within sites. The denominator counts all permutations within colors.
+The edge count is $m-\ell(\rho)$, where $\ell(\rho)$ counts components. A singleton
+factor is adjoint to a raising operator and contributes zero. Thus
+the first possible degree is
+$\lceil m/2\rceil$.
+
+\newpage
+\subhead{Three sites}
+Now $(u,v)=(L,2)$. On $X$ use the three sites to form the determinants
+$J=\det[1,x,y]$ and $\Delta=\det[1,x,x^2]$, with columns as indicated.
+The symmetric polynomial $F=J^2\Delta^{2k}$ has site degrees at most $a$
+and satisfies the three equations by column operations. The multiplicity
+is at most one even in $h_a^3$ by Pieri, since the intermediate
+two-row partition must have first part $L$ and size $2a$.
+The pairing with $p_{20}^{L/2}p_{02}$ is strictly positive. By the even
+Gaussian moments it equals $2^{L/2+1}(L/2)!$ times the mean of $F$
+on independent standard real normal variables, and $F$ is nonzero
+and nonnegative there. This proves the first formula.
+
+\subhead{Cubic sites}
+On $Y$ put $(A,B,C,D)=(c_{00},c_{10},c_{20},c_{30})$. In the first
+two letters a highest vector of weight $(L,L,2)$ generates a
+$GL_2$-module of weight $(L,L)$, hence transforms by $\det^L$.
+Specialization at $(A,B,C,D)=(1,0,0,1)$ is injective on this
+space. Indeed these four coordinates form a binary cubic, and the orbit
+of the indicated cubic is dense since a projective linear map can carry
+any three distinct roots to any other three, with scalar matrices
+accounting for scaling. All remaining variables are free on each
+fiber and transform invertibly.
+
+For a primitive cube root $\omega$, the diagonal element
+$\operatorname{diag}(\omega,\omega^{-1},1)$ fixes the specialization.
+Among the remaining monomials of $y$-weight two, only $c_{01}c_{21}$ and
+$c_{11}^2$ are fixed. The two operators replacing $y$ by either of the
+first two letters commute with specialization in the sense that they
+differentiate none of $A,B,C,D$. On these two monomials they reduce to
+$\partial_{c_{01}}$ and $\partial_{c_{21}}$. Only the line spanned by
+$c_{11}^2$ survives, proving the upper bound one.
+
+For existence set
+\[
+ K=\det\begin{pmatrix}A&B&C\\B&C&D\\c_{01}&c_{11}&c_{21}\end{pmatrix},
+ \qquad H=A^2D^2-6ABCD+4AC^3+4B^3D-3B^2C^2 .
+\]
+Then $G=K^2H^{k-1}$ has weight $(L,L,2)$ and is nonzero. Replacing $y$
+in $K$ repeats a row, and replacing $x$ by the first letter adds
+earlier rows or columns. On $H$ only
+$A\partial_B+2B\partial_C+3C\partial_D$ needs checking and gives zero.
+Thus $G$ is highest.
+
+As each site has capacity three, two nonsingleton components cannot
+occupy the same site. The forest test therefore reads the corresponding
+profile coefficient up to a positive factor. Setting $c_{10}=c_{01}=0$
+gives
+\[
+        G=A^2(Cc_{21}-Dc_{11})^2(A^2D^2+4AC^3)^{k-1}.
+\]
+Every surviving term has at least two sites of size three, and
+$4^{k-1}A^{k+1} C^{3k-1}c_{21}^2$ has exactly two.
+Hence the first detection is at $m/2+1=3k+3$.
+\end{proof}
+
+The difference of multiplicities is $q^{3k+3}-q^{3k+2}$. At $q=1$ it
+vanishes, so the two ordinary multiplicities agree.
+The negative coefficient in degree $3k+2$ also rules out an equivariant
+injection $R_X\to R_Y$ preserving the increasing degree filtration.
+In particular the proposed ideal containment fails also at
+$(12t+6,3)$ and $(12t+10,3)$ for every $t\ge0$.
+
+\newpage
+\section{The graded comparison for all cubic rectangles}\label{classification}
+
+The change of degree in \cref{cubic-shift} accounts for every deficiency
+when the smaller parameter is three. To see this we compute the grading
+on the three-site side. On the other side we construct only the
+constituents needed for the comparison.
+
+\begin{main}\label{classify}
+Let $a\ge b=3$. A graded $\Sn_{3a}$-linear surjection $R_Y\to R_X$ exists
+if and only if $a\not\equiv2\pmod4$. Otherwise the sole negative Schur
+coefficient in the degree-by-degree difference is the $-1$ of
+\cref{cubic-shift}.
+\end{main}
+
+\subhead{The three-site basis}
+By Pieri only shapes with at most three rows occur on $X$. Write
+\[
+ \lambda=(3a-u-v,u,v),\quad m=u+v,\quad r=u-v,\quad
+ \epsilon=v\bmod 2,\quad
+ l=\max\bigl(0,\lceil (u-a-\epsilon)/2\rceil\bigr).
+\]
+Retain $J,\Delta$ from \cref{graded-obstruction}. Use
+$P_2=\sum_s(x_s-\bar x)^2$ and $P_3=\sum_s(x_s-\bar x)^3$, with
+$\bar x$ the mean of the three coordinates. A basis of the highest
+space on $X$ is
+\begin{equation}\label{basis3}
+ J^v\Delta^{2l+\epsilon}P_2^iP_3^j,\qquad
+ 2i+3j=r-6l-3\epsilon,\qquad i,j\ge0.
+\end{equation}
+Indeed, center $x,y$ by translation. They now lie in the sum-zero plane.
+A polynomial of $y$-degree $v$ invariant under adding a multiple of $x$
+to $y$ is $J^vf(x)$. Over the rational function field of $x$ this follows
+by choosing a basis. The coefficients of $J^v$ in $y$ are relatively
+prime, so $f$ is a polynomial. Site permutations force $f$ to transform
+by $\operatorname{sgn}^\epsilon$. Alternants are divisible by
+$\Delta$, and the centered symmetric ring is freely generated by
+$P_2,P_3$.
+
+The identity $\Delta^2=P_2^3/2-3P_3^2$ first gives a basis with
+$J^v\Delta^{2h+\epsilon}P_2^iP_3^j$, $h\ge0$ and $j=0,1$, without
+a site bound. At fixed $h$ there is at most one such monomial.
+In the original independent variables the exact degrees at a given
+site of $J,\Delta,P_2,P_3$ are $1,2,2,3$. The maximum degree there
+is therefore $u-2h-\epsilon$, distinct for different $h$. The cap
+keeps precisely $h\ge l$. Factor out $\Delta^{2l}$ and change basis
+back to the two power sums to obtain \eqref{basis3}.
+
+\begin{lemma}\label{angular}
+The graded multiplicity on the three-site side is
+\[
+ [R_X:S^\lambda]_q
+   =\sum_{(i,j)\text{ in }\eqref{basis3}}q^{(m+j+\epsilon)/2}.
+\]
+\end{lemma}
+
+\newpage
+\begin{proof}
+Rotate the real centered plane simultaneously on $x$ and $y$. The
+Fischer pairing is invariant under these rotations. We may center all
+test polynomials since linear sums are adjoint to the translation
+operators. A centered polarized power sum of size two has frequency
+zero, being a dot product. For size $s\ge3$ its frequencies have
+absolute value at most $s\le3(s-2)$. Singletons vanish in every test.
+A forest of cost at most $d$ on $m$ marks thus has frequencies of
+absolute value at most $3(2d-m)$, since the sum of $s-2$ over its
+components is at most $2d-m$.
+
+Write a highest polynomial as $J^vf(x)$. The determinant $J$ is
+rotation invariant. On the real unit circle of the plane, use
+$x_s=\sqrt{2/3}\cos(\theta+2\pi s/3)$, so
+\[
+ P_2=1,\qquad P_3=\cos(3\theta)/\sqrt6,\qquad
+ \Delta=\pm\sin(3\theta)/\sqrt2.
+\]
+The permutations act as the dihedral group. A homogeneous $f$ of
+degree $r$ with the specified permutation character has one line for
+each absolute frequency $3h\le r$ with $h\equiv r\pmod 2$.
+Reflection selects cosine for $\epsilon=0$ and sine for $\epsilon=1$,
+omitting the zero frequency in the latter case. Up to frequency $r-6l$
+these lines are indexed by $h=j+\epsilon$ in \eqref{basis3}. Distinct
+absolute frequencies are orthogonal in the Fischer product. Counting
+the accessible lines, and also bounding rank by the total dimension,
+gives the cumulative upper bound in the lemma.
+
+For the lower bound consider
+\[
+ W_j=J^v\Delta^\epsilon P_2^{i+3l}P_3^j
+ \qquad ((i,j)\text{ in }\eqref{basis3}).
+\]
+In centered coordinates
+\[
+ J^2=3(p_{20}p_{02}-p_{11}^2),\qquad
+ J\Delta=3(p_{20}p_{21}-p_{30}p_{11}).
+\]
+Thus each $W_j$ is a sum of forest tests with $j+\epsilon$ triples
+and the rest pairs, of cost $(m+j+\epsilon)/2$. Their top frequencies
+$3(j+\epsilon)$ are distinct and nonzero in coefficient. Consequently
+the tests span the indicated low frequency lines after multiplication
+by $J^v$. Each resulting line has a nonzero real generator, so the
+Fischer pairing is nondegenerate on it.
+
+If $J^v\Delta^{2l}g(x)$ in the highest space pairs to zero against
+all the tests, then $\Delta^{2l}g$ has no such low frequencies.
+But $g$ has only these frequencies, so ordinary circle orthogonality
+gives $\int_0^{2\pi}\Delta^{2l}|g|^2\,d\theta=0$. Thus $g=0$.
+The square pairing has full rank, hence every initial segment of the
+tests is independent on the highest space. This proves the lower bound.
+\end{proof}
+
+\subhead{Cubic determinants}
+For distinct sites write $ij$ for $x_j-x_i$ and $ijk$ for the
+determinant with rows $(1,x_s,y_s)$ for $s=i,j,k$. Multiply the
+indicated factors and average over permutations of the cubic sites.
+Each site occurs at most three times. These are highest polynomials
+by column operations. We may always pad with unused sites.
+
+\newpage
+\noindent
+To check that the smallest possible triple count actually occurs,
+write the products in the site symbols $c_{ij}$ of
+\cref{graded-obstruction}. Set $c_{00}=1$, kill the singletons, and put
+\[
+ (c_{20},c_{11},c_{02})=(-14,1,-2),\quad
+ (c_{30},c_{21},c_{12},c_{03})=T(-36,-6,6,0).
+\]
+Each power of $T$ counts triples. For each row of \cref{tablecubes}
+we give the lowest term only. To reproduce an entry, expand each
+determinant, replace the monomial $x_s^iy_s^j$ at each site by the
+indicated $c_{ij}$, and sum with the determinant signs. Averaging
+does not change this evaluation. For example the first row gives
+$2c_{20}-2c_{10}^2=-28$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcl r@{}}
+\toprule
+Factor on $X$ & Sites & Factors on $Y$ & Lowest term\\
+\midrule
+$P_2$          &2& $01\ 01$ & $-28$\\
+$P_3$          &3& $01\ 01\ 02$ & $36T$\\
+$\Delta^2$     &4& $01\ 02\ 02\ 13\ 13\ 23$ & $21952$\\
+$J\Delta$      &3& $012\ 01\ 02\ 12$ & $720T$\\
+$J^2$          &3& $012\ 012$ & $162$\\
+$J^2P_2$       &4& $012\ 012\ 03\ 13$ & $-1512$\\
+$J^2P_3$       &5& $012\ 012\ 03\ 34\ 34$ & $-5832T$\\
+$J^3\Delta$    &5& $012\ 012\ 034\ 13\ 24\ 34$ & $64800T$\\
+$J^4$          &4& $012\ 013\ 023\ 123$ & $17496$\\
+$J^6$          &6& $012\ 012\ 034\ 135\ 245\ 345$ & $-944784$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Cubic highest polynomials with the bidegrees of the
+first column. Site numbering starts at zero.}\label{tablecubes}
+\end{center}
+
+\begin{proof}[Proof of \cref{classify}]
+For each basis element of \eqref{basis3} the cap guarantees
+\[
+ a_0=v+4l+2\epsilon+2i+3j=u-2l-\epsilon\le a.
+\]
+Use the rows for $P_2,P_3,\Delta^2$ and handle the $J$ factors as
+follows. Every even exponent at least four is a sum of fours and sixes.
+For odd $v$ take $J\Delta$ and use that rule for the remaining exponent,
+using $J^3\Delta$ instead when $v=3$. For $v=2$ use $J^2P_2$ or
+$J^2P_3$ if possible. Otherwise use $J^2$ when $a>a_0$.
+
+Multiply on disjoint sites and symmetrize. In the site symbols this is
+ordinary multiplication. Each row attains the fewest triples allowed
+by parity, so the least triple count of the product is exactly
+$j+\epsilon$. At most $a$ sites have been used. As two nonsingleton
+components cannot fit on one cubic site, the first nonzero forest test
+is at degree $(m+j+\epsilon)/2$. This supplies the required copy in
+that degree. By \cref{angular} the requested degrees are distinct.
+
+The only uncovered case has $v=2$, $i=j=0$ and $a=4l+2$.
+Here $l\ge1$ and $\lambda=(6l+2,6l+2,2)$, precisely the case of
+\cref{cubic-shift}. Semisimplicity completes the proof.
+\end{proof}
+
+
+\newpage
+\section{The remaining questions}\label{last}
+For $b\ge3$ and $a\ge2b$, the pairs still to be tested for an algebra
+quotient lie in the progressions
+\[
+                 a=\ell b\quad\text{and}\quad a=\ell b+1,\qquad \ell\ge2.
+\]
+When $b=3$, \cref{cubic-shift} eliminates all terms with
+$a\equiv2\pmod4$ from both progressions.
+Do any of the remaining rectangles admit the algebra quotient?
+\Cref{limit} excludes a single capped indicator tested at its automatic
+degree by positive charges with pointwise feasible support. One way to
+proceed is to look for linear relations among the coefficients on the
+coarsenings with the fewest blocks. The adjacent case illustrates the
+gain from canceling just one degree.
+
+The degree shift in \cref{cubic-shift} leaves a related question.
+Which rectangles admit a graded equivariant linear quotient even when
+the algebra quotient fails? The smallest example, $(5,3)$, shows that
+the two conditions can diverge. By \cref{classify} we have a complete
+answer for $b=3$. Already at $b=4$ it would be useful to know whether
+the graded deficiencies are bounded in size as $a$ varies.
+
+\subhead{Reproducibility}
+The main verifier runs five Python programs using only the standard
+library. The program \texttt{colors.py} computes \cref{ranks} by rational
+elimination. A second implementation, \texttt{profiles.py}, omits the
+largest color, uses integer row operations, and evaluates \eqref{JT}.
+The program \texttt{product.py} tests \eqref{product} and its multiple.
+The program \texttt{cubic.py} expands the ten products in \cref{tablecubes}.
+The computations used in the proofs are the ranks in \cref{small} and
+the finite expansions in \cref{classification}.
+The optional check \texttt{check.py} enumerates weighted cycles directly
+in 289 examples. The formulas in \cref{general,adjacent} hold independently
+of these tests.
+
+\subhead{Research disclosure}
+OpenAI Codex was used extensively to develop the constructions and proofs,
+implement the calculations, and write this manuscript. The results here
+have not been formally verified. A separate Lean development treats one
+degree-nine witness at $(7,5)$.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{EM}
+H. Ellers and J. Murray,
+\emph{Branching rules for Specht modules},
+\href{https://arxiv.org/abs/math/0408088}{arXiv:math/0408088}, 2004.
+
+\bibitem{Foulkes}
+H. O. Foulkes,
+\emph{Concomitants of the quintic and sextic up to degree four in the
+coefficients of the ground form},
+\href{https://doi.org/10.1112/jlms/s1-25.3.205}{J. London Math. Soc.
+\textbf{25} (1950), 205--209}.
+
+\bibitem{Mac}
+I. G. Macdonald, \emph{Symmetric Functions and Hall Polynomials},
+second edition, Oxford Classic Texts in the Physical Sciences,
+Oxford University Press, 2015.
+
+\bibitem{OpenAI}
+OpenAI,
+\href{https://github.com/openai/math/blob/main/preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/paper.pdf}{\emph{Quadratic stabilization of the canonical Foulkes--Howe map}},
+preprint, 25 September 2026.
+
+\bibitem{Zhu}
+H. Zhu, \emph{Plethysm and orbit harmonics},
+\href{https://arxiv.org/abs/2602.12623v1}{arXiv:2602.12623v1}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

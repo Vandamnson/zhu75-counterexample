@@ -1,0 +1,14 @@
+Star bounds    log q=2 -0.00771299355213 q=3 0.994189910075 q>=4 0.861052520995 merged 8 0.673831523615
+Small q = 2 base 512/729 0.702331961591
+Small q = 3 base 9375/16384 0.572204589844
+Small q = 4 base 5038848/9765625 0.5159780352
+Effective     log margins large -8642.82559601 stars -13616.0830778
+Effective     small log per a -0.354444500401 low exponent 29.4987753898
+Strict        x(12) 3954653486/17108325819 0.231153739287
+Auxiliary     K/a 0.494557499695 s=1 -0.12558007025 s=a/8 -0.7080795167
+Strict        h 3 [(8, 24), (44, 156)]
+Strict        h 4 [(16, 64), (88, 400)]
+Strict        h 6 [(64, 384), (352, 2304)]
+Strict        h 7 [(128, 896), (704, 5312)]
+Strict        round-robin tests 639
+Binary (3,7)  weight 7 exact rank 7 of 8 kernel witness [-1715, 245, -35, 7, -20, 10, -4, 0]

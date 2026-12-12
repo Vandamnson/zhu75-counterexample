@@ -1,6 +1,15 @@
 # Zhu’s Conjecture 3.2 fails at (7,5)
 
-**Infinite families.** The [research draft](family/output/pdf/Zhu-families.pdf) gives two infinite families of failures, including every adjacent pair $(b+1,b)$ with $b\ge4$. The [source and exact checks](family/) are separate from the Lean verification at $(7,5)$.
+## Research manuscripts
+
+* [Rectangular orbit harmonics and Foulkes’ conjecture](papers/orbit-harmonics/output/pdf/Rectangular-orbit-harmonics.pdf) gives two infinite families of counterexamples to Zhu’s inclusion. For three sites it classifies when a graded equivariant linear quotient exists. [Source and checks](papers/orbit-harmonics/)
+* [Power substitution and the first row in Foulkes’ conjecture](papers/power-substitution/output/pdf/Power-substitution.pdf) constructs an equivariant map for the ordinary comparison and proves injectivity under first-row bounds. [Source and checks](papers/power-substitution/)
+
+Both are AI-assisted research drafts awaiting external mathematical review. The full ordinary conjecture remains open in this work. See the [reading guide](papers/) for the parameter conventions and verification commands.
+
+**Correction to the [earlier family note](family/output/pdf/Zhu-families.pdf).** The pairing at $(12,5)$ on page 5 is 1,632,960,000. The original table dropped a zero. The formula, [saved calculation](family/check.txt) and nonvanishing conclusion are unchanged.
+
+## The formal counterexample at (7,5)
 
 This project formalizes a counterexample to the proposed graded ideal inclusion in [Hai Zhu, *Plethysm and orbit harmonics*, Conjecture 3.2, p. 7](https://arxiv.org/pdf/2602.12623v1#page=7). The base field is the complex numbers. Seven blocks of size five are on the left of Zhu’s inclusion. Five blocks of size seven are on the right.
 
