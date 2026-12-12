@@ -1,0 +1,14 @@
+a, b = 4 3 profile counts 25 23
+degree products Y X paired
+0 1 1 1 1
+1 6 3 3 3
+2 31 10 10 10
+3 119 10 8 10
+4 364 1 1 1
+a, b = 5 3 profile counts 49 40
+degree products Y X paired
+0 1 1 1 1
+1 6 3 3 3
+2 31 10 10 10
+3 128 19 17 19
+4 454 15 8 19

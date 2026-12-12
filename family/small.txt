@@ -1,0 +1,10 @@
+Numbers of profiles Y, X: 25 23
+d   products   dim Y_d   dim X_d   dim paired image
+0          1         1         1                  1
+1          3         3         3                  3
+2         10        10        10                 10
+3         21        10         8                 10
+4         32         1         1                  1
+5         29         0         0                  0
+6         12         0         0                  0
+7          1         0         0                  0
